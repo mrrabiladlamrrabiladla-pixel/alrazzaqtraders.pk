@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<title>AL-RAZZAQ TRADERS - Pharmacy, Mini Mart & Gadgets - Official Store Karachi</title>
+<meta name="description" content="AL-RAZZAQ TRADERS - alrazzaqtraders.pk - Pharmacy, Mini Mart, Gadgets, Kitchen Items - 100% Original - Fast Delivery Karachi - 03162347894">
+<link rel="icon" href="/logo.png">
+<link rel="canonical" href="https://alrazzaqtraders.pk/">
+<meta property="og:title" content="AL-RAZZAQ TRADERS - Official Store">
+<meta property="og:url" content="https://alrazzaqtraders.pk/">
+<meta property="og:image" content="https://alrazzaqtraders.pk/logo.png">
+<meta property="og:type" content="website">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Organization",
+  "name": "AL-RAZZAQ TRADERS",
+  "alternateName": "Al Razzaq Pharmacy Mini Mart and Gadgets",
+  "url": "https://alrazzaqtraders.pk/",
+  "logo": "https://alrazzaqtraders.pk/logo.png"
+}
+</script>
+<style>
+:root{--gold:#D4AF37;--black:#0A0A0A;--grey:#F8F9FA;--red:#FF3B30}
+*{margin:0;padding:0;box-sizing:border-box;font-family:Inter,Arial}
+body{background:#FFF}
+header{background:#0A0A0A;padding:14px 6%;display:flex;justify-content:space-between;align-items:center;border-bottom:3px solid var(--gold);position:sticky;top:0;z-index:100}
+.logo{color:var(--gold);font-weight:900;font-size:15px;line-height:1.1;cursor:pointer}.logo small{color:#FFF;font-size:8px;display:block}
+.hero{background:linear-gradient(180deg,#151515 0%,#000 100%);color:#FFF;padding:60px 6%;text-align:center}
+.hero h1{font-size:38px;font-weight:900}.hero h1 span{color:var(--gold)}
+.cats{display:flex;gap:8px;padding:14px 6%;overflow-x:auto;background:var(--grey);border-bottom:1px solid #EEE;position:sticky;top:61px;z-index:90}
+.cat{padding:8px 18px;background:#FFF;border:1px solid #DDD;border-radius:25px;font-size:12px;font-weight:700;cursor:pointer;white-space:nowrap}.cat.active{background:#000;color:var(--gold)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(175px,1fr));gap:14px;padding:20px 6%}
+.card{border:1px solid #EEE;border-radius:14px;overflow:hidden;background:#FFF;position:relative}.card img{width:100%;height:145px;object-fit:contain;background:#FAFAFA}
+.card-body{padding:10px}.card-body b{font-size:13px;display:block;min-height:32px}.price{font-weight:900;margin-top:5px}
+.add{width:100%;margin-top:8px;padding:9px;background:#000;color:var(--gold);border:none;border-radius:8px;font-weight:800;cursor:pointer}
+.del{position:absolute;top:6px;right:6px;background:var(--red);color:#FFF;border:none;border-radius:6px;padding:5px 8px;font-size:11px;font-weight:800;cursor:pointer;display:none}
+.admin-mode .del{display:block}
+#cartBox{position:fixed;bottom:20px;right:20px;background:#000;color:var(--gold);border:2px solid var(--gold);padding:12px 18px;border-radius:30px;font-weight:900;z-index:99;cursor:pointer}
+#overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,0.7);z-index:998}
+#adminBox{display:none;position:fixed;top:50%;left:50%;transform:translate(-50%,-50%);background:#111;border:2px solid gold;border-radius:14px;padding:20px;width:92%;max-width:400px;z-index:999}
+#adminBox input,#adminBox select,#adminBox textarea{width:100%;padding:11px;margin:5px 0;background:#222;color:#FFF;border:1px solid #444;border-radius:8px}
+#adminBox button{width:100%;padding:12px;background:gold;color:#000;font-weight:900;border:none;border-radius:8px;margin-top:8px;cursor:pointer}
+#cartModal{display:none;position:fixed;top:50%;left:50%;transform:translate(-50%,-50%);background:#FFF;border-radius:14px;padding:20px;width:92%;max-width:400px;z-index:999;max-height:80vh;overflow:auto}
+</style>
+</head>
+<body id="body">
+
+<header>
+<div class="logo" id="logoBtn">AL-RAZZAQ TRADERS<br><small>alrazzaqtraders.pk • 5 taps for Admin • 03162347894</small></div>
+<div style="color:gold;font-weight:800">Cart (<span id="cartCount">0</span>)</div>
+</header>
+
+<div class="hero"><h1>AL-RAZZAQ <span>TRADERS</span></h1><p style="color:#AAA;margin-top:8px">Pharmacy • Mini Mart • Gadgets • Kitchen Items - alrazzaqtraders.pk - Official Store Karachi</p></div>
+<div class="cats"><div class="cat active" onclick="filterCat('All',this)">All</div><div class="cat" onclick="filterCat('PHARMACY',this)">PHARMACY</div><div class="cat" onclick="filterCat('MINI MART',this)">MINI MART</div><div class="cat" onclick="filterCat('GADGETS',this)">GADGETS</div><div class="cat" onclick="filterCat('KITCHEN',this)">KITCHEN</div></div>
+<div class="grid" id="grid"><p style="padding:20px">Loading products...</p></div>
+
+<div id="cartBox" onclick="openCart()">🛒 Cart (<span id="cartCount2">0</span>) • Order</div>
+<div id="overlay" onclick="closeAll()"></div>
+
+<div id="adminBox">
+<h3 style="color:gold;text-align:center" id="adminTitle">SECRET ADMIN LOGIN</h3>
+<div id="loginPart"><input id="adminPass" type="password" placeholder="Password = razzaq123"><button onclick="loginAdmin()">Login</button><button onclick="closeAll()" style="background:#333;color:#FFF">Band Karo</button></div>
+<div id="addPart" style="display:none">
+<input id="pName" placeholder="Name - Panadol Extra"><input id="pPrice" type="number" placeholder="Price - 150"><select id="pCat"><option>PHARMACY</option><option>MINI MART</option><option>GADGETS</option><option>KITCHEN</option></select><input id="pImage" placeholder="Image Link"><textarea id="pDesc" placeholder="Desc"></textarea>
+<button onclick="addProduct()">ADD PRODUCT</button><p id="msg" style="color:gold;font-size:12px;text-align:center;margin-top:8px"></p><button onclick="logoutAdmin()" style="background:#333;color:#FFF">Logout</button>
+</div>
+</div>
+
+<div id="cartModal"><h3>Your Cart</h3><div id="cartItems" style="margin-top:10px"></div><div id="cartTotal" style="font-weight:900;margin-top:10px"></div><button onclick="sendWhatsApp()" style="width:100%;padding:12px;background:#25D366;color:#FFF;border:none;border-radius:8px;font-weight:900;margin-top:10px">Order on WhatsApp</button><button onclick="closeAll()" style="width:100%;padding:10px;background:#EEE;border:none;border-radius:8px;margin-top:8px">Continue Shopping</button></div>
+
+<script>
+const SUPABASE_URL='https://mvqeqblkdhyizeopxiel.supabase.co';
+const SUPABASE_ANON_KEY='sb_publishable_SV7vd2s-Hh54H346otPe_g_6oMjx7SB';
+const ADMIN_PASSWORD='razzaq123';
+const supabaseClient = supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+let products=[],cart=[],clicks=0,clickTimer,isAdmin=false;
+async function loadDB(){let {data,error}=await supabaseClient.from('PRODUCT').select('*').order('id',{ascending:false});if(error){document.getElementById('grid').innerHTML='<p style=padding:20px;color:red>Error: '+error.message+'</p>';return}if(data){products=data;render(data)}}
+function render(list){let g=document.getElementById('grid');g.innerHTML='';if(!list.length){g.innerHTML='<p style=padding:20px>Abhi koi product nahi. Logo pe 5 baar tap karo</p>';return}list.forEach(p=>{g.innerHTML+=`<div class="card"><button class="del" onclick="deleteProduct(${p.id})">Delete</button><img src="${p.image||'https://via.placeholder.com/200'}" onerror="this.src='https://via.placeholder.com/200'"><div class="card-body"><b>${p.name}</b><small style="color:#888">${p.category||''}</small><div class="price">Rs ${p.price}</div><button class="add" onclick="addCart(${p.id})">Add to Cart</button></div></div>`})}
+function filterCat(c,el){document.querySelectorAll('.cat').forEach(x=>x.classList.remove('active'));el.classList.add('active');if(c=='All')render(products);else render(products.filter(x=>x.category==c))}
+function addCart(id){let p=products.find(x=>x.id==id);cart.push(p);updateCart();alert(p.name+' Cart me add ho gaya')}
+function updateCart(){document.getElementById('cartCount').innerText=cart.length;document.getElementById('cartCount2').innerText=cart.length;let items=document.getElementById('cartItems');items.innerHTML='';let t=0;cart.forEach((c,i)=>{items.innerHTML+=`${i+1}. ${c.name} - Rs${c.price} <span onclick="removeCart(${i})" style="color:red;cursor:pointer"> [x]</span><br>`;t+=c.price});document.getElementById('cartTotal').innerText='Total: Rs '+t}
+function removeCart(i){cart.splice(i,1);updateCart()}
+function openCart(){if(cart.length==0){alert('Cart khali hai');return}updateCart();document.getElementById('cartModal').style.display='block';document.getElementById('overlay').style.display='block'}
+function sendWhatsApp(){let msg='Salam, order from alrazzaqtraders.pk:%0A';let t=0;cart.forEach((c,i)=>{msg+=`${i+1}. ${c.name} - Rs${c.price}%0A`;t+=c.price});msg+=`%0ATotal: Rs ${t}`;window.open(`https://wa.me/923162347894?text=${msg}`,'_blank')}
+document.getElementById('logoBtn').addEventListener('click',()=>{clicks++;clearTimeout(clickTimer);clickTimer=setTimeout(()=>clicks=0,2000);if(clicks>=5){clicks=0;document.getElementById('adminBox').style.display='block';document.getElementById('overlay').style.display='block'}})
+function loginAdmin(){if(document.getElementById('adminPass').value==ADMIN_PASSWORD){isAdmin=true;document.getElementById('loginPart').style.display='none';document.getElementById('addPart').style.display='block';document.getElementById('adminTitle').innerText='ADMIN - Add / Delete';document.getElementById('body').classList.add('admin-mode');}else alert('Galat password')}
+function logoutAdmin(){isAdmin=false;document.getElementById('body').classList.remove('admin-mode');closeAll();location.reload()}
+function closeAll(){document.getElementById('adminBox').style.display='none';document.getElementById('cartModal').style.display='none';document.getElementById('overlay').style.display='none'}
+async function addProduct(){let name=pName.value.trim(),price=parseInt(pPrice.value),category=pCat.value,image=pImage.value.trim(),description=pDesc.value.trim();if(!name||!price){alert('Name Price zaruri');return}let {error}=await supabaseClient.from('PRODUCT').insert([{name,price,category,image,description}]);if(error)msg.innerText='Error: '+error.message;else{msg.innerText='MashaAllah '+name+' add ho gaya';pName.value='';pPrice.value='';pImage.value='';loadDB()}}
+async function deleteProduct(id){if(!isAdmin){alert('Sirf Admin');return}if(!confirm('Delete karna hai?'))return;let {error}=await supabaseClient.from('PRODUCT').delete().eq('id',id);if(error)alert(error.message);else loadDB()}
+loadDB();
+</script>
+</body>
+</html>
