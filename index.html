@@ -7,24 +7,18 @@
 <meta name="description" content="AL-RAZZAQ TRADERS - alrazzaqtraders.pk - Korangi No 6 Karachi - Pharmacy, Mini Mart, Gadgets - 03162347894">
 <link rel="icon" href="/logo.png">
 <link rel="canonical" href="https://alrazzaqtraders.pk/">
-<meta property="og:title" content="AL-RAZZAQ TRADERS - Korangi No 6">
-<meta property="og:url" content="https://alrazzaqtraders.pk/">
-<meta property="og:image" content="https://alrazzaqtraders.pk/logo.png">
-<meta property="og:type" content="website">
-<script type="application/ld+json">
-{"@context":"https://schema.org","@type":"Store","name":"AL-RAZZAQ TRADERS","url":"https://alrazzaqtraders.pk/","logo":"https://alrazzaqtraders.pk/logo.png","address":{"@type":"PostalAddress","streetAddress":"Korangi No 6","addressLocality":"Karachi","addressCountry":"PK"},"telephone":"+923162347894"}
-</script>
 <style>
 :root{--gold:#D4AF37;--black:#0A0A0A;--grey:#F8F9FA;--red:#FF3B30}
 *{margin:0;padding:0;box-sizing:border-box;font-family:Inter,Arial}
 body{background:#FFF}
 header{background:#0A0A0A;padding:14px 6%;display:flex;justify-content:space-between;align-items:center;border-bottom:3px solid var(--gold);position:sticky;top:0;z-index:100}
 .logo{color:var(--gold);font-weight:900;font-size:15px;line-height:1.1;cursor:pointer}.logo small{color:#FFF;font-size:8px;display:block}
-.hero{background:linear-gradient(180deg,#151515 0%,#000 100%);color:#FFF;padding:60px 6%;text-align:center}
-.hero h1{font-size:38px;font-weight:900}.hero h1 span{color:var(--gold)}
-.top-banners{display:grid;grid-template-columns:1fr;gap:10px;padding:10px 6%}
+.hero{background:linear-gradient(180deg,#151515 0%,#000 100%);color:#FFF;padding:40px 6%;text-align:center}
+.hero h1{font-size:34px;font-weight:900}.hero h1 span{color:var(--gold)}
+.top-banners{display:grid;grid-template-columns:1fr;gap:10px;padding:10px 6%;overflow:hidden}
 @media(min-width:768px){.top-banners{grid-template-columns:1fr 1fr 1fr}}
-.banner-box{border-radius:12px;overflow:hidden;position:relative;height:160px;cursor:pointer}
+.banner-track{display:flex;transition:0.6s;width:100%;animation:autoBanner 9s infinite}
+.banner-box{border-radius:12px;overflow:hidden;position:relative;height:160px;cursor:pointer;min-width:100%}
 .banner-box img{width:100%;height:100%;object-fit:cover}
 .banner-box .txt{position:absolute;bottom:12px;left:12px;background:#000;color:#FFF;padding:6px 12px;border-radius:20px;font-size:12px;font-weight:800}
 .banner-box .txt span{color:var(--gold)}
@@ -42,9 +36,11 @@ footer .f-grid{display:grid;grid-template-columns:1fr;gap:20px}
 .cats{display:flex;gap:8px;padding:14px 6%;overflow-x:auto;background:var(--grey);border-bottom:1px solid #EEE;position:sticky;top:61px;z-index:90}
 .cat{padding:8px 18px;background:#FFF;border:1px solid #DDD;border-radius:25px;font-size:12px;font-weight:700;cursor:pointer;white-space:nowrap}.cat.active{background:#000;color:var(--gold)}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(175px,1fr));gap:14px;padding:20px 6%}
-.card{border:1px solid #EEE;border-radius:14px;overflow:hidden;background:#FFF;position:relative}.card img{width:100%;height:145px;object-fit:contain;background:#FAFAFA}
+.card{border:1px solid #EEE;border-radius:14px;overflow:hidden;background:#FFF;position:relative;cursor:pointer}.card img{width:100%;height:145px;object-fit:contain;background:#FAFAFA}
 .card-body{padding:10px}.card-body b{font-size:13px;display:block;min-height:32px}.price{font-weight:900;margin-top:5px}
 .add{width:100%;margin-top:8px;padding:9px;background:#000;color:var(--gold);border:none;border-radius:8px;font-weight:800;cursor:pointer}
+.buy2{width:100%;margin-top:6px;padding:9px;background:#0f2b22;color:#FFF;border:none;border-radius:8px;font-weight:800;cursor:pointer}
+.badge{position:absolute;top:8px;right:8px;background:#d11a2a;color:#FFF;font-size:11px;padding:3px 7px;border-radius:6px;font-weight:700}
 .del{position:absolute;top:6px;right:6px;background:var(--red);color:#FFF;border:none;border-radius:6px;padding:5px 8px;font-size:11px;font-weight:800;cursor:pointer;display:none}
 .admin-mode .del{display:block}
 #cartBox{position:fixed;bottom:20px;right:20px;background:#000;color:var(--gold);border:2px solid var(--gold);padding:12px 18px;border-radius:30px;font-weight:900;z-index:99;cursor:pointer}
@@ -53,12 +49,23 @@ footer .f-grid{display:grid;grid-template-columns:1fr;gap:20px}
 #adminBox input,#adminBox select,#adminBox textarea{width:100%;padding:10px;margin:4px 0;background:#222;color:#FFF;border:1px solid #444;border-radius:8px;font-size:12px}
 #adminBox button{width:100%;padding:11px;background:gold;color:#000;font-weight:900;border:none;border-radius:8px;margin-top:6px;cursor:pointer}
 #cartModal{display:none;position:fixed;top:50%;left:50%;transform:translate(-50%,-50%);background:#FFF;border-radius:14px;padding:0;width:92%;max-width:380px;z-index:999;max-height:85vh;overflow:auto;box-shadow:0 10px 30px rgba(0,0,0,.4)}
-/* THERMAL BILL CSS */
 .bill-paper{font-family:'Courier New',monospace;padding:18px;font-size:12px;color:#000;background:#fff}
 .bill-paper .center{text-align:center}
 .bill-paper .line{border-top:1px dashed #000;margin:8px 0}
 .bill-paper .row{display:flex;justify-content:space-between;margin:4px 0}
 .bill-paper h2{font-size:16px}
+/* PRODUCT PAGE */
+#productPage{display:none;position:fixed;top:0;left:0;right:0;bottom:0;background:#fff;z-index:1000;overflow-y:auto;padding-bottom:90px}
+.p-img{width:100%;height:360px;object-fit:contain;background:#f7f7f7}.thumbs{display:flex;gap:8px;padding:10px;overflow-x:auto}.thumbs img{width:56px;height:56px;border-radius:10px;border:1px solid #eee;object-fit:cover;cursor:pointer}
+.p-body{padding:12px 6%}.bread{font-size:11px;color:#888;margin-bottom:6px}.p-t{font-size:20px;font-weight:800;line-height:24px}.p-price{margin:10px 0}.p-price .new{font-size:22px;font-weight:900;color:#b91c1c}.p-price .old{font-size:14px;color:#888;text-decoration:line-through}
+.stock{font-size:12px;color:#0f6b4a}
+.qtyB{display:flex;gap:10px;margin:12px 0;align-items:center}.qtyBtn{width:85px;height:42px;border-radius:10px;background:#0f2b22;color:#fff;border:0;font-size:22px;font-weight:800;cursor:pointer}#qty{width:85px;height:42px;border:1px solid #ddd;border-radius:10px;display:flex;align-items:center;justify-content:center;font-weight:800;background:#fff}
+.timer{background:#0f2b22;color:#fff;border-radius:14px;padding:12px;display:flex;justify-content:space-between;align-items:center;margin:12px 0}.timer b{font-size:18px}
+.infoG{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:12px 0}.infoC{border:1px solid #eee;border-radius:12px;padding:10px;font-size:11px}.featG{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:12px 0}.feat{border:1px solid #f0f0f0;border-radius:12px;padding:10px;text-align:center;font-size:11px}
+.details h3{font-size:16px;margin:18px 0 8px;font-weight:800}.details p{font-size:13.5px;color:#333;line-height:20px;margin-bottom:10px}.details ul{padding-left:18px;margin-bottom:10px}.details li{font-size:13.5px;line-height:19px;margin-bottom:6px}
+.videoW{width:100%;height:200px;background:#000;border-radius:12px;margin:10px 0;display:flex;align-items:center;justify-content:center;color:#fff}
+.bottom{position:fixed;bottom:0;left:0;right:0;background:#fff;border-top:1px solid #eee;padding:10px 6%;display:flex;gap:10px;z-index:1001}.bottom .add{flex:1}.bottom .buy2{flex:1}
+.back{position:absolute;top:10px;left:10px;background:#fff;width:36px;height:36px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:800;z-index:2;cursor:pointer;box-shadow:0 2px 6px rgba(0,0,0,.2)}
 </style>
 </head>
 <body id="body">
@@ -67,7 +74,7 @@ footer .f-grid{display:grid;grid-template-columns:1fr;gap:20px}
 <div style="color:gold;font-weight:800">Cart (<span id="cartCount">0</span>) • <span onclick="openOrders()" style="text-decoration:underline;cursor:pointer">Orders</span></div>
 </header>
 <div class="hero"><h1>AL-RAZZAQ <span>TRADERS</span></h1><p style="color:#AAA;margin-top:8px">Korangi No 6, Karachi - Pharmacy • Mini Mart • Gadgets - alrazzaqtraders.pk</p></div>
-<div class="top-banners">
+<div class="top-banners" id="topBanners">
 <div class="banner-box" onclick="filterCat('KITCHEN',document.querySelectorAll('.cat')[4])"><img src="https://images.unsplash.com/photo-1556911220-e15b29be8c8f?w=600"><div class="txt">KITCHEN <span>GADGETS</span></div></div>
 <div class="banner-box" onclick="filterCat('PHARMACY',document.querySelectorAll('.cat')[1])"><img src="https://images.unsplash.com/photo-1584308666744-24d5c474f2ae?w=600"><div class="txt">HEALTH & <span>PHARMACY</span></div></div>
 <div class="banner-box" onclick="filterCat('GADGETS',document.querySelectorAll('.cat')[3])"><img src="https://images.unsplash.com/photo-1525598912003-663126343e1f?w=600"><div class="txt">CRAZY <span>DEALS</span></div></div>
@@ -84,6 +91,29 @@ footer .f-grid{display:grid;grid-template-columns:1fr;gap:20px}
 <div class="section-title">Our Best Sellers 🔥</div>
 <div class="cats"><div class="cat active" onclick="filterCat('All',this)">All</div><div class="cat" onclick="filterCat('PHARMACY',this)">PHARMACY</div><div class="cat" onclick="filterCat('MINI MART',this)">MINI MART</div><div class="cat" onclick="filterCat('GADGETS',this)">GADGETS</div><div class="cat" onclick="filterCat('KITCHEN',this)">KITCHEN</div></div>
 <div class="grid" id="grid"><p style="padding:20px">Loading products...</p></div>
+
+<!-- PRODUCT DETAIL PAGE -->
+<div id="productPage">
+<div style="position:relative"><div class="back" onclick="closeP()">←</div><img id="pImg" class="p-img" src=""></div>
+<div class="thumbs" id="thumbs"></div>
+<div class="p-body">
+<div class="bread" id="pCat">HOME / FURNITURE & HOME DECOR</div>
+<div class="p-t" id="pTitle"></div>
+<div class="p-price"><span class="old" id="pOld"></span> <span class="new" id="pNew"></span> <span id="pOff" style="background:#ffe4e6;color:#b91c1c;font-size:11px;padding:2px 6px;border-radius:4px"></span></div>
+<div class="stock">In Stock - Ready to Ship</div>
+<div class="qtyB"><button class="qtyBtn" onclick="chgQ(-1)">−</button><div id="qty">1</div><button class="qtyBtn" onclick="chgQ(1)">+</button></div>
+<div class="timer"><div>⚡ TODAY'S DEAL ENDS IN:</div><div><b id="h">20</b> HOURS <b id="m">35</b> <b id="s">22</b> SEC</div></div>
+<div class="infoG"><div class="infoC"><b>DELIVERY</b><br>Karachi 2 Days, Other City 3-4 Working Days</div><div class="infoC"><b>SOLD BY</b><br>AL RAZZAQ Traders - Korangi No 6</div></div>
+<div class="featG"><div class="feat">🔒 Easy & Secure Payment</div><div class="feat">↩️ 7 Days Return Policy</div><div class="feat">💎 100% Original Products</div><div class="feat">⭐ Customer Satisfaction</div></div>
+<div class="details">
+<h3>Product details.</h3>
+<div id="videoBox"></div>
+<div id="fullDesc"></div>
+</div>
+</div>
+<div class="bottom"><button class="add" onclick="addCartFromDetail()">ADD TO CART</button><button class="buy2" onclick="buyNowDetail()">BUY NOW</button></div>
+</div>
+
 <div class="section-title">Why Choose Us?</div>
 <div class="why-box">
 <div class="why-card"><b>🚚 Fast Delivery</b><br><small>Korangi No 6 se 2-4 ghante me</small></div>
@@ -113,7 +143,7 @@ footer .f-grid{display:grid;grid-template-columns:1fr;gap:20px}
 <select id="pCat"><option>PHARMACY</option><option>MINI MART</option><option>GADGETS</option><option>KITCHEN</option></select>
 <input id="pImage" placeholder="Image Link">
 <input id="pVideo" placeholder="Video Link (YouTube/MP4) optional">
-<textarea id="pDesc" placeholder="Short Desc"></textarea>
+<textarea id="pDesc" placeholder="Short Desc + Long Description - Yahan product ki full detail likho, ye neeche description me ayegi"></textarea>
 <button onclick="addProduct()">ADD PRODUCT</button>
 <p id="msg" style="color:gold;font-size:12px;text-align:center;margin-top:8px"></p>
 </div>
@@ -159,6 +189,7 @@ const SUPABASE_ANON_KEY='sb_publishable_SV7vd2s-Hh54H346otPe_g_6oMjx7SB';
 const ADMIN_PASSWORD='razzaq123';
 const supabaseClient = supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
 let products=[],cart=[],clicks=0,clickTimer,isAdmin=false,orders=JSON.parse(localStorage.getItem('art_orders')||'[]');
+let curProduct=null,curQty=1;
 
 async function loadDB(){
  let {data,error}=await supabaseClient.from('PRODUCT').select('*').order('id',{ascending:false});
@@ -176,12 +207,13 @@ function render(list){
  if(!list.length){g.innerHTML='<p style=padding:20px>Abhi koi product nahi. Logo pe 5 baar tap karo</p>';return}
  list.forEach(p=>{
   let {original,finalPrice,disc}=calcPrice(p);
-  g.innerHTML+=`<div class="card"><button class="del" onclick="deleteProduct(${p.id})">Delete</button><img src="${p.image||'https://via.placeholder.com/200'}" onerror="this.src='https://via.placeholder.com/200'"><div class="card-body"><b>${p.name}</b><small style="color:#888">${p.category||''} ${disc>0?'-'+disc+'% OFF':''}</small><div class="price">Rs ${finalPrice} ${disc>0?'<small style="text-decoration:line-through;color:#888">Rs '+original+'</small>':''}</div><button class="add" onclick="addCart(${p.id})">Add to Cart</button></div></div>`
+  g.innerHTML+=`<div class="card" onclick="openP(${p.id})"><button class="del" onclick="event.stopPropagation();deleteProduct(${p.id})">Delete</button>${disc>0?`<div class="badge">-${disc}%</div>`:''}<img src="${p.image||'https://via.placeholder.com/200'}" onerror="this.src='https://via.placeholder.com/200'"><div class="card-body"><b>${p.name}</b><small style="color:#888">${p.category||''} ${disc>0?'-'+disc+'% OFF':''}</small><div class="price">Rs ${finalPrice} ${disc>0?'<small style="text-decoration:line-through;color:#888">Rs '+original+'</small>':''}</div><div style="display:flex;gap:6px"><button class="add" style="flex:1" onclick="event.stopPropagation();addCart(${p.id})">ADD</button><button class="buy2" style="flex:1" onclick="event.stopPropagation();openP(${p.id})">BUY</button></div></div></div>`
  })
 }
 function filterCat(c,el){document.querySelectorAll('.cat').forEach(x=>x.classList.remove('active'));if(el&&el.classList)el.classList.add('active');if(c=='All')render(products);else render(products.filter(x=>x.category==c));window.scrollTo({top: document.querySelector('.cats').offsetTop - 70, behavior:'smooth'})}
 function addCart(id){
  let p=products.find(x=>x.id==id);
+ if(!p)return;
  cart.push(p);updateCart();
  openCart();
 }
@@ -225,10 +257,76 @@ function confirmOrder(){
  localStorage.setItem('temp_bill_id',id);
  document.getElementById('billId').innerText='Order ID: '+id;
  renderOrders();
- alert('Order Confirmed! ID: '+id+' - Ab WhatsApp pe bhejo');
- cart=[];updateCart();closeAll();
+ showThankYou(id,total);
  try{supabaseClient.from('ORDERS').insert([{order_id:id,total,items:JSON.stringify(order.items)}]).then(()=>{});}catch(e){}
 }
+
+function showThankYou(orderId,total){
+ let thank=`<div id="ty" style="position:fixed;top:0;left:0;right:0;bottom:0;background:rgba(0,0,0,.7);z-index:99999;display:flex;align-items:center;justify-content:center;padding:20px">
+ <div style="background:#fff;border-radius:20px;padding:24px;max-width:360px;width:100%;text-align:center">
+ <div style="width:70px;height:70px;background:#0f6b4a;border-radius:50%;display:flex;align-items:center;justify-content:center;margin:0 auto 12px;font-size:36px;color:#fff">✓</div>
+ <h2 style="font-size:22px;font-weight:900">Shukriya! Thank You! 🎉</h2>
+ <p style="font-size:13px;color:#555;margin:8px 0">Aapka order receive ho gaya hai!</p>
+ <div style="background:#f6f6f6;border-radius:12px;padding:12px;text-align:left;margin:12px 0;font-size:13px;line-height:20px">
+ <b>Order ID:</b> ${orderId}<br><b>Total:</b> ${total}<br><b>Delivery:</b> 2-4 Days - COD<br><b>Address:</b> Korangi No 6, Karachi
+ </div>
+ <p style="font-size:12px;color:#0f6b4a;font-weight:700">📦 AL RAZZAQ TRADERS aapko jald call karega confirmation ke liye!<br>Helpline: 0316-2347894<br>alrazzaqtraders.pk</p>
+ <button onclick="document.getElementById('ty').remove();cart=[];updateCart();closeAll();closeP()" style="margin-top:14px;background:#000;color:gold;border:0;border-radius:20px;padding:12px 0;width:100%;font-weight:800">CONTINUE SHOPPING</button>
+ <a href="https://wa.me/923162347894?text=Order%20${orderId}%20-%20${total}" target="_blank" style="display:block;margin-top:8px;border:1px solid #25D366;color:#25D366;border-radius:20px;padding:10px 0;text-decoration:none;font-weight:700;font-size:13px">💬 WhatsApp Pe Baat Karen</a>
+ </div></div>`;
+ document.body.insertAdjacentHTML('beforeend',thank);
+}
+
+// PRODUCT PAGE FUNCTIONS
+function openP(id){
+ let p=products.find(x=>x.id==id);
+ if(!p)return;
+ curProduct=p;curQty=1;
+ document.getElementById('qty').innerText=curQty;
+ let {original,finalPrice,disc}=calcPrice(p);
+ document.getElementById('pImg').src=p.image||'';
+ document.getElementById('thumbs').innerHTML=[p.image,p.image,p.image,p.image].map(s=>`<img src="${s}" onclick="document.getElementById('pImg').src='${s}'">`).join('');
+ document.getElementById('pCat').innerText=`HOME / ${(p.category||'HOME GADGETS').toUpperCase()} / ${p.name.substring(0,30)}`;
+ document.getElementById('pTitle').innerText=p.name;
+ document.getElementById('pOld').innerText=disc?`Rs ${original.toLocaleString()}`:'';
+ document.getElementById('pNew').innerText=`Rs ${finalPrice.toLocaleString()}`;
+ document.getElementById('pOff').innerText=disc?`${disc}% OFF`:'';
+ let vBox=document.getElementById('videoBox');
+ if(p.video && p.video.length>5){
+   if(p.video.includes('youtube')||p.video.includes('youtu.be')){
+     let ytId=p.video.split('v=')[1]||p.video.split('/').pop();
+     vBox.innerHTML=`<iframe width="100%" height="200" style="border-radius:12px" src="https://www.youtube.com/embed/${ytId}" frameborder="0" allowfullscreen></iframe>`;
+   } else {
+     vBox.innerHTML=`<video controls style="width:100%;border-radius:12px;max-height:220px"><source src="${p.video}" type="video/mp4">Your browser does not support video.</video>`;
+   }
+ } else {
+   vBox.innerHTML=`<div class="videoW">▶ Product Video - Admin me video link add karo to yahan show hoga</div>`;
+ }
+ let desc=p.description||"High quality product from AL RAZZAQ Traders. 100% original and best price in Pakistan.";
+ document.getElementById('fullDesc').innerHTML=`
+ <p><b>${p.name} – Best Price in Pakistan</b></p>
+ <p>${desc}</p>
+ <h3>Why You'll Love It</h3>
+ <ul><li>100% Original - Quality Checked</li><li>Spacious and durable design</li><li>Protects from dust and damage</li><li>Easy to use and carry</li><li>Best price in Karachi - Korangi No 6</li></ul>
+ <h3>Frequently Asked Questions</h3>
+ <p><b>Is it original?</b><br>Yes, 100% original product from AL RAZZAQ TRADERS.</p>
+ <p><b>Delivery kitne din me?</b><br>Karachi me 2 din, baqi cities me 3-4 din.</p>
+ <p><b>Cash on Delivery hai?</b><br>Ji han, pure Pakistan me COD available hai.</p>
+ <h3>Why Buy From AL RAZZAQ Traders</h3>
+ <ul><li>✅ 100% original, quality-checked products</li><li>✅ Fast delivery all over Pakistan</li><li>✅ Cash on Delivery (COD) available</li><li>✅ 7 Days easy return policy</li><li>✅ Helpline: 03162347894</li></ul>
+ <h3>Specifications</h3>
+ <p>Category: ${p.category||'Gadgets'}<br>Price: Rs ${finalPrice} ${disc?`(${disc}% OFF from Rs ${original})`:''}<br>Package: 1 x ${p.name}<br>Stock: Available - In Stock</p>
+ <h3>Shipping & Delivery Information</h3>
+ <p>We deliver to Karachi, Lahore, Islamabad, Rawalpindi, Faisalabad, Multan, Peshawar, Quetta and all Pakistan. Standard delivery 2-5 working days. Korangi No 6 se fast delivery.</p>
+ `;
+ document.getElementById('productPage').style.display='block';
+ window.scrollTo(0,0);
+}
+function chgQ(d){curQty=Math.max(1,curQty+d);document.getElementById('qty').innerText=curQty}
+function closeP(){document.getElementById('productPage').style.display='none'}
+function addCartFromDetail(){if(!curProduct)return;for(let i=0;i<curQty;i++)cart.push(curProduct);updateCart();openCart();}
+function buyNowDetail(){if(!curProduct)return;cart=[];for(let i=0;i<curQty;i++)cart.push(curProduct);updateCart();openCart();}
+
 function renderOrders(){
  document.getElementById('orderCountBtn').innerText=orders.length;
  document.getElementById('orderList').innerHTML=orders.map(o=>`<div style="background:#222;padding:8px;border-radius:6px;margin:5px 0;font-size:11px;color:#fff"><b>${o.id}</b> - ${o.date}<br>${o.items.join(', ')}<br><b>${o.total}</b></div>`).join('')||'<small style="color:#888">No orders yet</small>';
@@ -242,18 +340,21 @@ function logoutAdmin(){isAdmin=false;document.getElementById('body').classList.r
 function closeAll(){document.getElementById('adminBox').style.display='none';document.getElementById('cartModal').style.display='none';document.getElementById('overlay').style.display='none'}
 async function addProduct(){
  let name=pName.value.trim(),price=parseInt(pPrice.value),discount=parseInt(pDiscount.value)||0,category=pCat.value,image=pImage.value.trim(),video=pVideo.value.trim(),description=pDesc.value.trim();
+ if(!name||!price){msg.innerText='Name aur Price likho';return}
  let payload={name,price,discount,category,image,video,description};
  let {error}=await supabaseClient.from('PRODUCT').insert([payload]);
  if(error){
-   // fallback if discount column not exists
    let {error2}=await supabaseClient.from('PRODUCT').insert([{name,price,category,image,description:description+' Discount:'+discount+'% Video:'+video}]);
-   if(error2){msg.innerText='Error: '+error2.message+' - Supabase me discount,video column add karo';return}
-   msg.innerText='Added (fallback) - Discount column add karo Supabase me';
+   if(error2){msg.innerText='Error: '+error2.message;return}
+   msg.innerText='Added (fallback) - Supabase me discount,video column add karo';
  } else {msg.innerText='MashaAllah '+name+' '+discount+'% OFF add ho gaya';}
  pName.value='';pPrice.value='';pDiscount.value='';pImage.value='';pVideo.value='';pDesc.value='';loadDB()
 }
 async function deleteProduct(id){if(!isAdmin){alert('Sirf Admin');return}if(!confirm('Delete karna hai?'))return;let {error}=await supabaseClient.from('PRODUCT').delete().eq('id',id);if(error)alert(error.message);else loadDB()}
 loadDB();
+// Auto banner + timer
+let bIdx=0;setInterval(()=>{let el=document.getElementById('topBanners');if(el&&window.innerWidth<768){bIdx=(bIdx+1)%3;el.scrollTo({left:bIdx*window.innerWidth,behavior:'smooth'})}},4000);
+setInterval(()=>{let s=document.getElementById('s');if(!s)return;let v=parseInt(s.innerText)-1;if(v<0)v=59;s.innerText=v<10?'0'+v:v;},1000);
 </script>
 </body>
 </html>
