@@ -3,22 +3,26 @@
 <head>
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<title>AL-RAZZAQ TRADERS</title>
+<title>AL-RAZZAQ TRADERS - Pharmacy, Mini Mart & Gadgets</title>
+<meta name="description" content="AL-RAZZAQ TRADERS - alrazzaqtraders.pk - Korangi No 6 Karachi - Pharmacy, Mini Mart, Gadgets">
+<link rel="icon" type="image/png" href="logo.png?v=5">
+<link rel="shortcut icon" href="logo.png?v=5">
+<meta property="og:image" content="https://www.alrazzaqtraders.pk/logo.png">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"Organization","name":"AL-RAZZAQ TRADERS","url":"https://www.alrazzaqtraders.pk/","logo":"https://www.alrazzaqtraders.pk/logo.png"}
+</script>
 <style>
 :root{--gold:#D4AF37;--black:#0A0A0A;--grey:#F5F5F5;--red:#FF3B30}
 *{margin:0;padding:0;box-sizing:border-box;font-family:Inter,Arial}
 body{background:#FFF}
 header{background:#0A0A0A;padding:14px 6%;display:flex;justify-content:space-between;align-items:center;border-bottom:3px solid var(--gold);position:sticky;top:0;z-index:100}
 .logo{color:var(--gold);font-weight:900;font-size:15px;cursor:pointer}.logo small{color:#FFF;font-size:8px;display:block}
-
-/* BANNER AUTO */
 .bannerWrap{position:relative;overflow:hidden;margin:10px 6%;border-radius:14px;height:170px;background:#000}
 .bannerTrack{display:flex;transition:transform 0.6s ease;width:100%;height:100%}
 .bannerSlide{min-width:100%;height:100%;position:relative;cursor:pointer}
 .bannerSlide img{width:100%;height:100%;object-fit:cover}
 .bannerSlide .txt{position:absolute;bottom:12px;left:12px;background:#000;color:#FFF;padding:7px 14px;border-radius:20px;font-size:13px;font-weight:800}
 .bannerDots{position:absolute;bottom:10px;left:50%;transform:translateX(-50%);display:flex;gap:6px}.dot{width:9px;height:9px;border-radius:50%;background:rgba(255,255,255,.5);cursor:pointer}.dot.active{background:var(--gold)}
-
 .cats{display:flex;gap:8px;padding:12px 6%;overflow-x:auto;background:#F8F9FA;position:sticky;top:58px;z-index:90}
 .cat{padding:8px 16px;background:#FFF;border:1px solid #DDD;border-radius:20px;font-size:12px;font-weight:700;white-space:nowrap;cursor:pointer}.cat.active{background:#000;color:var(--gold)}
 .grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;padding:14px 6%}
@@ -28,45 +32,19 @@ header{background:#0A0A0A;padding:14px 6%;display:flex;justify-content:space-bet
 .add{width:100%;margin-top:6px;padding:8px;background:#000;color:var(--gold);border:none;border-radius:8px;font-weight:800;cursor:pointer}
 .buy2{width:100%;margin-top:5px;padding:8px;background:#0f2b22;color:#FFF;border:none;border-radius:8px;font-weight:800;cursor:pointer}
 .del{position:absolute;top:6px;left:6px;background:var(--red);color:#FFF;border:none;border-radius:6px;padding:4px 7px;font-size:10px;display:none}.admin-mode .del{display:block}
-
-/* ===== PRODUCT PAGE - WHITE ANDAR, HEADING GOLDEN BLACK GREY ===== */
-#productPage{display:none;position:fixed;top:0;left:0;right:0;bottom:0;background:#FFFFFF;z-index:1000;overflow-y:auto;padding-bottom:90px;color:#000}
+#productPage{display:none;position:fixed;top:0;left:0;right:0;bottom:0;background:#FFF;z-index:1000;overflow-y:auto;padding-bottom:90px;color:#000}
 .p-img{width:100%;height:340px;object-fit:contain;background:#f7f7f7}.thumbs{display:flex;gap:8px;padding:10px;overflow-x:auto;background:#FFF}.thumbs img{width:56px;height:56px;border-radius:10px;border:1px solid #eee;object-fit:contain;background:#FFF;cursor:pointer}
 .p-body{padding:12px 6%;background:#FFF}.bread{font-size:11px;color:#888}.p-t{font-size:20px;font-weight:900;color:#0A0A0A;margin-top:4px}.p-price{margin:8px 0}.p-price .new{font-size:23px;color:#b91c1c;font-weight:900}.p-price .old{font-size:13px;color:#888;text-decoration:line-through;margin-left:6px}
 .stock{font-size:12px;color:#0f6b4a;font-weight:700}
-
-/* QTY + UNIT - WHITE BOX */
 .qtyB{display:flex;gap:10px;margin:14px 0;align-items:center}.qtyBtn{width:80px;height:44px;border-radius:12px;background:#0A0A0A;color:var(--gold);border:1px solid var(--gold);font-size:22px;font-weight:800;cursor:pointer}#qty{width:80px;height:44px;border:1px solid #ddd;border-radius:12px;display:flex;align-items:center;justify-content:center;font-weight:800;background:#fff;color:#000}
-.unitBox{margin:12px 0;display:flex;gap:8px;flex-wrap:wrap;align-items:center;background:#F8F9FA;padding:12px;border-radius:12px;border:1px solid #EEE}
-.unitBox b{color:#0A0A0A;font-size:13px}
-.unitBox select{padding:10px 12px;border-radius:10px;background:#fff;color:#000;border:1px solid #ddd;font-size:13px;font-weight:700}
-
-/* HEADINGS - GOLDEN BLACK GREY */
+.unitBox{margin:12px 0;display:flex;gap:8px;flex-wrap:wrap;align-items:center;background:#F8F9FA;padding:12px;border-radius:12px;border:1px solid #EEE}.unitBox b{color:#0A0A0A;font-size:13px}.unitBox select{padding:10px 12px;border-radius:10px;background:#fff;color:#000;border:1px solid #ddd;font-size:13px;font-weight:700}
 .timer{background:var(--black);color:var(--gold);border-radius:14px;padding:12px;display:flex;justify-content:space-between;margin:12px 0;border:1px solid var(--gold)}
-.infoG{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:12px 0}.infoC{border:1px solid #EEE;border-radius:12px;padding:10px;font-size:11px;background:#FFF;color:#000}
-.infoC b{color:#0A0A0A}
-.featG{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:12px 0}.feat{border:1px solid #EEE;border-radius:12px;padding:10px;text-align:center;font-size:11px;background:#F8F9FA;color:#000}
-.details{background:#FFF;padding:10px;border-radius:12px}
-.details h3{margin:18px 0 8px;font-weight:900;padding:10px 12px;border-radius:8px}
-.details h3.golden{background:linear-gradient(90deg,#D4AF37,#B8941F);color:#000}
-.details h3.black{background:#0A0A0A;color:var(--gold);border:1px solid var(--gold)}
-.details h3.grey{background:#F5F5F5;color:#0A0A0A;border:1px solid #DDD}
-.details p,.details li{font-size:13.5px;line-height:20px;color:#333;margin-bottom:8px;background:#FFF;padding:4px}
+.infoG{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:12px 0}.infoC{border:1px solid #EEE;border-radius:12px;padding:10px;font-size:11px;background:#FFF;color:#000}.featG{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:12px 0}.feat{border:1px solid #EEE;border-radius:12px;padding:10px;text-align:center;font-size:11px;background:#F8F9FA;color:#000}
+.details{background:#FFF;padding:10px;border-radius:12px}.details h3{margin:18px 0 8px;font-weight:900;padding:10px 12px;border-radius:8px}.details h3.golden{background:linear-gradient(90deg,#D4AF37,#B8941F);color:#000}.details h3.black{background:#0A0A0A;color:var(--gold);border:1px solid var(--gold)}.details h3.grey{background:#F5F5F5;color:#0A0A0A;border:1px solid #DDD}.details p,.details li{font-size:13.5px;line-height:20px;color:#333;margin-bottom:8px;background:#FFF;padding:4px}
 .videoW{width:100%;height:200px;background:#000;border-radius:12px;margin:10px 0;display:flex;align-items:center;justify-content:center;color:#fff}
-
-/* REVIEW BOX - STAR + COMMENT */
-.reviewBox{margin:20px 0;padding:14px;background:#FFF;border:1px solid #EEE;border-radius:14px}
-.reviewBox h3{font-size:16px;font-weight:900;color:#000;margin-bottom:10px}
-.stars{display:flex;gap:6px;margin:8px 0}.star{font-size:28px;cursor:pointer;color:#DDD}.star.active{color:var(--gold)}
-.reviewList{margin-top:12px;max-height:200px;overflow:auto}
-.reviewItem{background:#F8F9FA;border:1px solid #EEE;border-radius:10px;padding:8px;margin:6px 0;font-size:12px}
-.reviewItem b{color:#000}
-
-.bottom{position:fixed;bottom:0;left:0;right:0;background:#fff;border-top:1px solid #eee;padding:10px 6%;display:flex;gap:10px;z-index:1001}
-.bottom button{flex:1;padding:13px;border:none;border-radius:12px;font-weight:900;cursor:pointer;font-size:14px}
-.bottom .add{background:#000;color:var(--gold);border:1px solid var(--gold)}.bottom .buy2{background:#0f2b22;color:#FFF}
+.reviewBox{margin:20px 0;padding:14px;background:#FFF;border:1px solid #EEE;border-radius:14px}.reviewBox h3{font-size:16px;font-weight:900;color:#000;margin-bottom:10px}.stars{display:flex;gap:6px;margin:8px 0}.star{font-size:28px;cursor:pointer;color:#DDD}.star.active{color:var(--gold)}.reviewList{margin-top:12px;max-height:200px;overflow:auto}.reviewItem{background:#F8F9FA;border:1px solid #EEE;border-radius:10px;padding:8px;margin:6px 0;font-size:12px}.reviewItem b{color:#000}
+.bottom{position:fixed;bottom:0;left:0;right:0;background:#fff;border-top:1px solid #eee;padding:10px 6%;display:flex;gap:10px;z-index:1001}.bottom button{flex:1;padding:13px;border:none;border-radius:12px;font-weight:900;cursor:pointer;font-size:14px}.bottom .add{background:#000;color:var(--gold);border:1px solid var(--gold)}.bottom .buy2{background:#0f2b22;color:#FFF}
 .back{position:absolute;top:10px;left:10px;background:#fff;color:#000;width:36px;height:36px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:800;cursor:pointer;z-index:2;box-shadow:0 2px 6px rgba(0,0,0,.2)}
-
 #cartBox{position:fixed;bottom:20px;right:20px;background:#000;color:var(--gold);border:2px solid var(--gold);padding:12px 18px;border-radius:30px;font-weight:900;z-index:99;cursor:pointer}
 #overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,.7);z-index:998}
 #cartModal,#checkoutModal,#adminBox{display:none;position:fixed;top:50%;left:50%;transform:translate(-50%,-50%);background:#FFF;border:2px solid gold;border-radius:14px;padding:16px;width:94%;max-width:400px;z-index:999;max-height:90vh;overflow:auto}
@@ -101,30 +79,22 @@ header{background:#0A0A0A;padding:14px 6%;display:flex;justify-content:space-bet
 <div class="p-t" id="pTitle"></div>
 <div class="p-price"><span class="new" id="pNew"></span><span class="old" id="pOld"></span><span id="pOff" style="background:#ffe4e6;color:#b91c1c;font-size:11px;padding:2px 6px;border-radius:4px;margin-left:6px"></span></div>
 <div class="stock">In Stock - Ready to Ship</div>
-
 <div class="unitBox"><b>Select Pack:</b>
 <select id="pUnitType"><option>Tablet (Khuli)</option><option>Box (Pura Box)</option><option>Bottle</option><option>Strip / Patta</option><option>Sachet</option><option>Syrup</option><option>Inj</option><option>Pcs</option></select>
 <select id="pUnitQty"><option>1</option><option>2</option><option>3</option><option>5</option><option>10</option><option>15</option><option>20</option><option>30</option><option>50</option><option>100</option></select>
 </div>
-
 <div class="qtyB"><button class="qtyBtn" onclick="chgQ(-1)">−</button><div id="qty">1</div><button class="qtyBtn" onclick="chgQ(1)">+</button><span style="font-size:12px;color:#000;font-weight:700">Qty</span></div>
-
 <div class="timer"><div>⚡ TODAY'S DEAL ENDS IN:</div><div><b id="h">20</b> HOURS <b id="m">35</b> <b id="s">22</b> SEC</div></div>
 <div class="infoG"><div class="infoC"><b>DELIVERY</b><br>Karachi 2 Days, Other City 3-4 Days</div><div class="infoC"><b>SOLD BY</b><br>AL RAZZAQ Traders - Korangi No 6</div></div>
 <div class="featG"><div class="feat">🔒 Secure Payment</div><div class="feat">↩️ 7 Days Return</div><div class="feat">💎 Original</div><div class="feat">⭐ Satisfaction</div></div>
-
 <div class="details">
 <h3 class="golden">Product details.</h3>
 <div id="videoBox"></div>
 <div id="fullDesc"></div>
-
 <h3 class="black">Why You'll Love It</h3>
 <ul id="whyList"></ul>
-
 <h3 class="grey">Specifications & Delivery</h3>
 <div id="specList"></div>
-
-<!-- ===== STAR RATING + COMMENT BOX ===== -->
 <div class="reviewBox">
 <h3>⭐ Product Kaisi Lagi? Star + Comment</h3>
 <p style="font-size:12px;color:#666">Apna review den - star select karke comment likhen</p>
@@ -140,10 +110,8 @@ header{background:#0A0A0A;padding:14px 6%;display:flex;justify-content:space-bet
 <button onclick="submitReview()" style="width:100%;padding:11px;background:#0A0A0A;color:var(--gold);border:1px solid var(--gold);border-radius:8px;font-weight:900;cursor:pointer">Submit Review ⭐</button>
 <div class="reviewList" id="reviewList"></div>
 </div>
-
 </div>
 </div>
-<!-- FIXED ADD TO CART INSIDE -->
 <div class="bottom"><button class="add" onclick="addCartFromDetail()" id="insideAddBtn">ADD TO CART</button><button class="buy2" onclick="buyNowDetail()">BUY NOW</button></div>
 </div>
 
@@ -164,30 +132,60 @@ header{background:#0A0A0A;padding:14px 6%;display:flex;justify-content:space-bet
 <button onclick="submitCheckout()" style="background:#25D366;color:#FFF">CONFIRM ORDER</button><button onclick="closeAll()" style="background:#333;color:#FFF">Cancel</button>
 </div>
 
+<!-- ADMIN BOX - PASSWORD HIDDEN + EDIT LIST + ORDER LIST - FINAL -->
 <div id="adminBox">
-<h3 style="color:gold;text-align:center">ADMIN</h3>
-<div id="loginPart"><input id="adminPass" type="password" placeholder="razzaq123"><button onclick="loginAdmin()">Login</button></div>
-<div id="addPart" style="display:none"><input id="pName" placeholder="Name"><div style="display:flex;gap:5px"><input id="pPrice" type="number" placeholder="Price" style="flex:1"><input id="pDiscount" type="number" placeholder="% Off" style="flex:1"></div><select id="pCat"><option>PHARMACY</option><option>MINI MART</option><option>GADGETS</option><option>KITCHEN</option></select><input id="pImage" placeholder="Image"><input id="pVideo" placeholder="Video"><textarea id="pDesc" placeholder="Desc"></textarea><button onclick="addProduct()">ADD</button><p id="msg" style="color:gold"></p></div>
+<h3 style="color:gold;text-align:center" id="adminTitle">ADMIN LOGIN</h3>
+<div id="loginPart">
+<div style="position:relative">
+<input id="adminPass" type="password" placeholder="Password = razzaq123" style="padding-right:40px">
+<span onclick="togglePass()" style="position:absolute;right:10px;top:50%;transform:translateY(-50%);cursor:pointer;color:gold;font-size:18px">👁️</span>
+</div>
+<button onclick="loginAdmin()">Login</button>
+<button onclick="closeAll()" style="background:#333;color:#FFF">Band</button>
+</div>
+<div id="addPart" style="display:none">
+<div style="display:flex;gap:5px;margin-bottom:10px">
+<button onclick="showAdd()" id="btnAdd" style="flex:1;background:gold;color:#000">Add</button>
+<button onclick="showEditList()" id="btnEdit" style="flex:1;background:#222;color:#fff;border:1px solid gold">Edit List</button>
+<button onclick="showOrders()" id="btnOrders" style="flex:1;background:#222;color:#fff;border:1px solid gold">Orders (<span id="orderCountBtn">0</span>)</button>
+</div>
+<div id="addSection">
+<input id="pName" placeholder="Name - Panadol Extra">
+<div style="display:flex;gap:5px"><input id="pPrice" type="number" placeholder="Price" style="flex:1"><input id="pDiscount" type="number" placeholder="% Off" style="flex:1"></div>
+<select id="pCat"><option>PHARMACY</option><option>MINI MART</option><option>GADGETS</option><option>KITCHEN</option></select>
+<input id="pImage" placeholder="Image Link"><input id="pVideo" placeholder="Video Link"><textarea id="pDesc" placeholder="Description"></textarea>
+<button onclick="addProduct()" id="addBtnMain">ADD PRODUCT</button>
+<button onclick="cancelEdit()" id="cancelBtn" style="display:none;background:#555;color:#fff">Cancel Edit</button>
+<p id="msg" style="color:gold;font-size:12px;text-align:center"></p>
+</div>
+<div id="editSection" style="display:none">
+<h4 style="color:gold;margin-bottom:8px">All Products - Edit / Delete</h4>
+<input id="searchEdit" placeholder="Search product..." onkeyup="filterEditList()" style="margin-bottom:8px">
+<div id="editList" style="max-height:320px;overflow:auto"></div>
+</div>
+<div id="orderSection" style="display:none">
+<h4 style="color:gold">Order List</h4>
+<div id="orderList" style="max-height:300px;overflow:auto;margin-top:8px"></div>
+</div>
+<button onclick="logoutAdmin()" style="background:#333;color:#FFF;margin-top:10px">Logout Admin</button>
+</div>
 </div>
 
 <script>
 const SUPABASE_URL='https://mvqeqblkdhyizeopxiel.supabase.co';
 const SUPABASE_ANON_KEY='sb_publishable_SV7vd2s-Hh54H346otPe_g_6oMjx7SB';
 const supabaseClient = supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
-let products=[],cart=[],curProduct=null,curQty=1,currentCustomer={},isAdding=false,bannerIdx=0,bannerTimer=null,clicks=0,currentStars=0;
+let products=[],cart=[],curProduct=null,curQty=1,currentCustomer={},isAdding=false,bannerIdx=0,bannerTimer=null,clicks=0,clickTimer,isAdmin=false,orders=JSON.parse(localStorage.getItem('art_orders')||'[]'),currentStars=0,editingId=null;
 
-async function loadDB(){let {data}=await supabaseClient.from('PRODUCT').select('*').order('id',{ascending:false});if(data){products=data;render(data)}}
+async function loadDB(){let {data}=await supabaseClient.from('PRODUCT').select('*').order('id',{ascending:false});if(data){products=data;render(data);renderOrders();}}
 function calcPrice(p){let d=p.discount||0;let o=p.price;let f=Math.round(o - o*d/100);return {original:o,finalPrice:f,disc:d};}
-function render(list){let g=document.getElementById('grid');g.innerHTML='';list.forEach(p=>{let {original,finalPrice,disc}=calcPrice(p);g.innerHTML+=`<div class="card" onclick="openP(${p.id})">${disc>0?`<div class="badge">-${disc}%</div>`:''}<img src="${p.image}"><div class="card-body"><b>${p.name}</b><div class="price">Rs ${finalPrice}</div><button class="add" onclick="event.stopPropagation();quickAdd(${p.id})">ADD TO CART</button></div></div>`})}
+function render(list){let g=document.getElementById('grid');g.innerHTML='';list.forEach(p=>{let {original,finalPrice,disc}=calcPrice(p);g.innerHTML+=`<div class="card" onclick="openP(${p.id})"><button class="del" onclick="event.stopPropagation();deleteProduct(${p.id})">Delete</button>${disc>0?`<div class="badge">-${disc}%</div>`:''}<img src="${p.image}"><div class="card-body"><b>${p.name}</b><div class="price">Rs ${finalPrice}</div><button class="add" onclick="event.stopPropagation();quickAdd(${p.id})">ADD TO CART</button></div></div>`})}
 function filterCat(c,el){if(el){document.querySelectorAll('.cat').forEach(x=>x.classList.remove('active'));el.classList.add('active');}if(c=='All')render(products);else render(products.filter(x=>x.category==c));}
-
 function quickAdd(id){if(isAdding) return; isAdding=true; setTimeout(()=>isAdding=false,600);let p=products.find(x=>x.id==id);if(!p)return;let ex=cart.find(c=>c.id==p.id && c.unit=='1 Tablet');if(ex){ex.qty+=1;}else{cart.push({id:p.id,product:p,qty:1,unit:'1 Tablet',price:calcPrice(p).finalPrice,disc:calcPrice(p).original-calcPrice(p).finalPrice});}updateCart();openCart();}
 function updateCart(){document.getElementById('cartCount').innerText=cart.reduce((s,c)=>s+c.qty,0);document.getElementById('cartCount2').innerText=cart.reduce((s,c)=>s+c.qty,0);let sub=0,discTotal=0,html='';cart.forEach((c,i)=>{let lineTotal=c.price*c.qty;sub+=c.product.price*c.qty;discTotal+=c.disc*c.qty;html+=`<div class="row" style="border-bottom:1px solid #eee;padding:6px 0"><div style="flex:1"><b>${i+1}. ${c.product.name.substring(0,28)}</b><br><small>${c.unit} | Rs ${c.price}</small><br><div class="qtySmall"><button onclick="changeCartQty(${i},-1)">−</button><span style="min-width:20px;text-align:center">${c.qty}</span><button onclick="changeCartQty(${i},1)">+</button><span onclick="removeCart(${i})" style="color:red;margin-left:8px">[x]</span></div></div><span>Rs ${lineTotal}</span></div>`;});document.getElementById('billItems').innerHTML=html||'Cart Empty';document.getElementById('billSub').innerText='Rs '+sub;document.getElementById('billDisc').innerText='-Rs '+discTotal;document.getElementById('billTotal').innerText='Rs '+(sub-discTotal);document.getElementById('billDate').innerText=new Date().toLocaleString();if(!localStorage.getItem('temp_bill_id')) localStorage.setItem('temp_bill_id','ART-'+Math.floor(1000+Math.random()*9000));document.getElementById('billId').innerText='Order ID: '+localStorage.getItem('temp_bill_id');}
 function changeCartQty(i,d){cart[i].qty+=d;if(cart[i].qty<=0)cart.splice(i,1);updateCart();if(cart.length==0)closeAll();}
 function removeCart(i){cart.splice(i,1);updateCart();if(cart.length==0)closeAll();}
 function openCart(){if(cart.length==0){alert('Cart khali');return}updateCart();document.getElementById('cartModal').style.display='block';document.getElementById('overlay').style.display='block';}
-
-// ===== PRODUCT OPEN + HEADING COLORS =====
 function openP(id){
 let p=products.find(x=>x.id==id);if(!p)return;
 curProduct=p;curQty=1;document.getElementById('qty').innerText=curQty;currentStars=0;setStar(0);
@@ -209,11 +207,8 @@ document.getElementById('productPage').style.display='block';window.scrollTo(0,0
 }
 function chgQ(d){curQty=Math.max(1,curQty+d);document.getElementById('qty').innerText=curQty;}
 function closeP(){document.getElementById('productPage').style.display='none';}
-
-// ===== ANDAR ADD TO CART FIXED - NO LOCK BUG =====
 function addCartFromDetail(){
 if(!curProduct){alert('Product select karo');return;}
-// lock hata diya - direct add
 let unitType=document.getElementById('pUnitType').value;
 let unitQty=document.getElementById('pUnitQty').value;
 let unitStr=`${unitQty} ${unitType}`;
@@ -226,24 +221,18 @@ setTimeout(()=>document.getElementById('insideAddBtn').innerText='ADD TO CART',1
 openCart();
 }
 function buyNowDetail(){addCartFromDetail();}
-
-// ===== STAR RATING =====
 function setStar(n){currentStars=n;document.querySelectorAll('.star').forEach((s,i)=>{s.classList.toggle('active',i<n);});}
 async function submitReview(){
 let comment=document.getElementById('reviewComment').value.trim();
 let name=document.getElementById('reviewName').value.trim()||'Customer';
-if(currentStars==0){alert('Pehle star select karo - 1 se 5 tak');return;}
-if(!comment){alert('Comment likho - product kaisi lagi?');return;}
-if(!curProduct){alert('Product open karo');return;}
-// Save to localStorage + Supabase if table exists
+if(currentStars==0){alert('Pehle star select karo');return;}
+if(!comment){alert('Comment likho');return;}
+if(!curProduct)return;
 let reviews=JSON.parse(localStorage.getItem('reviews_'+curProduct.id)||'[]');
 reviews.unshift({name,stars:currentStars,comment,date:new Date().toLocaleString()});
 localStorage.setItem('reviews_'+curProduct.id,JSON.stringify(reviews));
-// Try Supabase
 try{await supabaseClient.from('REVIEWS').insert([{product_id:curProduct.id,stars:currentStars,comment,name}]);}catch(e){}
-document.getElementById('reviewComment').value='';document.getElementById('reviewName').value='';setStar(0);
-loadReviews(curProduct.id);
-alert('Shukriya! Review submit ho gaya ⭐');
+document.getElementById('reviewComment').value='';document.getElementById('reviewName').value='';setStar(0);loadReviews(curProduct.id);alert('Shukriya! Review submit ho gaya ⭐');
 }
 function loadReviews(productId){
 let reviews=JSON.parse(localStorage.getItem('reviews_'+productId)||'[]');
@@ -251,15 +240,28 @@ let html=reviews.map(r=>`<div class="reviewItem"><b>${r.name}</b> - ${'★'.repe
 if(!html) html='<small style="color:#888">Abhi koi review nahi - pehla review aap den!</small>';
 document.getElementById('reviewList').innerHTML=html;
 }
-
 function openCheckout(){let sub=cart.reduce((s,c)=>s+c.price*c.qty,0);document.getElementById('checkoutSummary').innerHTML=`Total: Rs ${sub - cart.reduce((s,c)=>s+c.disc*c.qty,0)}`;document.getElementById('checkoutModal').style.display='block';document.getElementById('cartModal').style.display='none';}
 function submitCheckout(){let name=cName.value.trim(),phone=cPhone.value.trim(),city=cCity.value.trim(),area=cArea.value.trim(),address=cAddress.value.trim(),email=cEmail.value.trim();if(!name||!phone||!city||!address){alert('Name Phone City Address zaroori');return;}currentCustomer={name,phone,city,area,address,email};let id='ART-'+Math.floor(1000+Math.random()*9000);localStorage.setItem('temp_bill_id',id);document.getElementById('billId').innerText='Order ID: '+id;document.getElementById('billCustomer').innerHTML=`<b>${name}</b><br>${phone}<br>${city} ${area}<br>${address}`;document.getElementById('checkoutModal').style.display='none';document.getElementById('cartModal').style.display='block';updateCart();let sub=cart.reduce((s,c)=>s+c.price*c.qty,0),disc=cart.reduce((s,c)=>s+c.disc*c.qty,0);try{supabaseClient.from('ORDERS').insert([{order_id:id,total:'Rs '+(sub-disc),items:JSON.stringify(cart.map(c=>`${c.product.name} ${c.qty}x${c.unit}`)),customer_name:name,customer_phone:phone,customer_city:city,customer_address:address+' '+area,email:email}]).then(()=>{});}catch(e){}showThankYou(id,sub-disc);}
 function showThankYou(orderId,total){let thank=`<div id="ty" style="position:fixed;inset:0;background:rgba(0,0,0,.8);z-index:99999;display:flex;align-items:center;justify-content:center;padding:20px"><div style="background:#fff;border-radius:20px;padding:22px;max-width:380px;width:100%;text-align:center;color:#000"><div style="width:70px;height:70px;background:#0f6b4a;border-radius:50%;display:flex;align-items:center;justify-content:center;margin:0 auto 12px;font-size:36px;color:#fff">✓</div><h2>Order Confirm! ${orderId}</h2><div style="background:#f6f6f6;border-radius:12px;padding:10px;text-align:left;margin:10px 0;font-size:12px"><b>Name:</b> ${currentCustomer.name}<br><b>Total:</b> Rs ${total}</div><button onclick="document.getElementById('ty').remove();sendWA();cart=[];updateCart();closeAll();closeP();" style="margin-top:8px;background:#25D366;color:#FFF;border:0;border-radius:20px;padding:12px;width:100%;font-weight:800">💬 WhatsApp Bill</button><button onclick="document.getElementById('ty').remove();cart=[];updateCart();closeAll();closeP();" style="margin-top:8px;background:#000;color:gold;border:0;border-radius:20px;padding:10px;width:100%">Continue</button></div></div>`;document.body.insertAdjacentHTML('beforeend',thank);}
 function sendWA(){let id=document.getElementById('billId').innerText,total=document.getElementById('billTotal').innerText,items=cart.map(c=>`${c.product.name} - ${c.qty}x${c.unit}=Rs ${c.price*c.qty}`).join('%0A'),cust=currentCustomer,msg=`*${id}*%0AName: ${cust.name}%0APhone: ${cust.phone}%0ACity: ${cust.city}%0AAddr: ${cust.address}%0A%0A${items}%0A%0A*${total}*`;window.open(`https://wa.me/923162347894?text=${msg}`,'_blank');}
-function closeAll(){document.getElementById('cartModal').style.display='none';document.getElementById('checkoutModal').style.display='none';document.getElementById('adminBox').style.display='none';document.getElementById('overlay').style.display='none';}
-document.getElementById('logoBtn').addEventListener('click',()=>{clicks++;setTimeout(()=>clicks=0,2000);if(clicks>=5){document.getElementById('adminBox').style.display='block';document.getElementById('overlay').style.display='block';}});
-function loginAdmin(){if(adminPass.value=='razzaq123'){document.getElementById('loginPart').style.display='none';document.getElementById('addPart').style.display='block';}else alert('Wrong');}
-async function addProduct(){let name=pName.value.trim(),price=parseInt(pPrice.value),discount=parseInt(pDiscount.value)||0,category=pCat.value,image=pImage.value.trim(),video=pVideo.value.trim(),description=pDesc.value.trim();if(!name||!price){msg.innerText='Name Price required';return}let {error}=await supabaseClient.from('PRODUCT').insert([{name,price,discount,category,image,video,description}]);if(error){msg.innerText=error.message}else{msg.innerText='Added';loadDB()}}
+
+// ADMIN - PASSWORD HIDE + TABS
+function togglePass(){let p=document.getElementById('adminPass');p.type=p.type=='password'?'text':'password';}
+function showAdd(){document.getElementById('addSection').style.display='block';document.getElementById('editSection').style.display='none';document.getElementById('orderSection').style.display='none';document.getElementById('btnAdd').style.background='gold';document.getElementById('btnAdd').style.color='#000';document.getElementById('btnEdit').style.background='#222';document.getElementById('btnEdit').style.color='#fff';document.getElementById('btnOrders').style.background='#222';document.getElementById('btnOrders').style.color='#fff';}
+function showEditList(){document.getElementById('addSection').style.display='none';document.getElementById('editSection').style.display='block';document.getElementById('orderSection').style.display='none';document.getElementById('btnAdd').style.background='#222';document.getElementById('btnAdd').style.color='#fff';document.getElementById('btnEdit').style.background='gold';document.getElementById('btnEdit').style.color='#000';document.getElementById('btnOrders').style.background='#222';document.getElementById('btnOrders').style.color='#fff';renderEditList();}
+function showOrders(){document.getElementById('addSection').style.display='none';document.getElementById('editSection').style.display='none';document.getElementById('orderSection').style.display='block';document.getElementById('btnAdd').style.background='#222';document.getElementById('btnAdd').style.color='#fff';document.getElementById('btnEdit').style.background='#222';document.getElementById('btnEdit').style.color='#fff';document.getElementById('btnOrders').style.background='gold';document.getElementById('btnOrders').style.color='#000';renderOrders();}
+function renderEditList(filter=''){let list=document.getElementById('editList');let filtered=products;if(filter) filtered=products.filter(p=>p.name.toLowerCase().includes(filter.toLowerCase()));list.innerHTML=filtered.map(p=>`<div style="background:#1a1a1a;border:1px solid #333;padding:8px;border-radius:8px;margin:6px 0;display:flex;gap:8px;align-items:center"><img src="${p.image}" style="width:40px;height:40px;object-fit:contain;background:#fff;border-radius:6px"><div style="flex:1;color:#fff;font-size:11px"><b>${p.name.substring(0,30)}</b><br>Rs ${p.price} | ${p.category} | ${p.discount||0}% OFF</div><div style="display:flex;flex-direction:column;gap:4px"><button onclick="editProduct(${p.id})" style="padding:5px 8px;background:#0f6b4a;color:#fff;font-size:10px;border-radius:6px">EDIT</button><button onclick="deleteProduct(${p.id})" style="padding:5px 8px;background:#d11a2a;color:#fff;font-size:10px;border-radius:6px">DELETE</button></div></div>`).join('')||'<small style="color:#888">No products</small>';}
+function filterEditList(){let v=document.getElementById('searchEdit').value;renderEditList(v);}
+function editProduct(id){let p=products.find(x=>x.id==id);if(!p)return;editingId=id;document.getElementById('pName').value=p.name;document.getElementById('pPrice').value=p.price;document.getElementById('pDiscount').value=p.discount||0;document.getElementById('pCat').value=p.category;document.getElementById('pImage').value=p.image||'';document.getElementById('pVideo').value=p.video||'';document.getElementById('pDesc').value=p.description||'';document.getElementById('addBtnMain').innerText='UPDATE PRODUCT';document.getElementById('cancelBtn').style.display='block';showAdd();document.getElementById('msg').innerText='Editing: '+p.name;}
+function cancelEdit(){editingId=null;document.getElementById('pName').value='';document.getElementById('pPrice').value='';document.getElementById('pDiscount').value='';document.getElementById('pImage').value='';document.getElementById('pVideo').value='';document.getElementById('pDesc').value='';document.getElementById('addBtnMain').innerText='ADD PRODUCT';document.getElementById('cancelBtn').style.display='none';document.getElementById('msg').innerText='';}
+async function addProduct(){let name=pName.value.trim(),price=parseInt(pPrice.value),discount=parseInt(pDiscount.value)||0,category=pCat.value,image=pImage.value.trim(),video=pVideo.value.trim(),description=pDesc.value.trim();if(!name||!price){msg.innerText='Name Price likho';return}if(editingId){let {error}=await supabaseClient.from('PRODUCT').update({name,price,discount,category,image,video,description}).eq('id',editingId);if(error){msg.innerText=error.message}else{msg.innerText='Updated: '+name;cancelEdit();loadDB();setTimeout(()=>showEditList(),500);}}else{let {error}=await supabaseClient.from('PRODUCT').insert([{name,price,discount,category,image,video,description}]);if(error){msg.innerText=error.message}else{msg.innerText='Added: '+name;pName.value='';pPrice.value='';pDiscount.value='';pImage.value='';pVideo.value='';pDesc.value='';loadDB();}}}
+async function deleteProduct(id){if(!isAdmin){alert('Admin login karo');return}if(!confirm('Delete karna hai?'))return;let {error}=await supabaseClient.from('PRODUCT').delete().eq('id',id);if(error)alert(error.message);else{loadDB();renderEditList();}}
+function renderOrders(){document.getElementById('orderCountBtn').innerText=orders.length;document.getElementById('orderList').innerHTML=orders.map(o=>`<div style="background:#1a1a1a;padding:8px;border-radius:6px;margin:5px 0;font-size:11px;color:#fff;border:1px solid #333"><b>${o.id}</b> - ${o.date}<br>${o.items.join(', ')}<br><b>${o.total}</b></div>`).join('')||'<small style="color:#888">No orders yet</small>';}
+function openOrders(){document.getElementById('adminBox').style.display='block';document.getElementById('overlay').style.display='block';document.getElementById('loginPart').style.display='none';document.getElementById('addPart').style.display='block';showOrders()}
+function closeAll(){document.getElementById('adminBox').style.display='none';document.getElementById('cartModal').style.display='none';document.getElementById('checkoutModal').style.display='none';document.getElementById('overlay').style.display='none';}
+document.getElementById('logoBtn').addEventListener('click',()=>{clicks++;clearTimeout(clickTimer);clickTimer=setTimeout(()=>clicks=0,2000);if(clicks>=5){clicks=0;document.getElementById('adminBox').style.display='block';document.getElementById('overlay').style.display='block'}})
+function loginAdmin(){if(document.getElementById('adminPass').value=='razzaq123'){isAdmin=true;document.getElementById('loginPart').style.display='none';document.getElementById('addPart').style.display='block';document.getElementById('body').classList.add('admin-mode');showAdd()}else alert('Galat password')}
+function logoutAdmin(){isAdmin=false;document.getElementById('body').classList.remove('admin-mode');closeAll();location.reload()}
 function goBanner(n){bannerIdx=n;updateBanner();}
 function updateBanner(){let track=document.getElementById('bannerTrack');if(track)track.style.transform=`translateX(-${bannerIdx*100}%)`;document.querySelectorAll('.dot').forEach((d,i)=>d.classList.toggle('active',i==bannerIdx));}
 function startBannerAuto(){if(bannerTimer)clearInterval(bannerTimer);bannerTimer=setInterval(()=>{bannerIdx=(bannerIdx+1)%4;updateBanner();},3000);}
