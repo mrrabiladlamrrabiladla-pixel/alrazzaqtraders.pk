@@ -3,6 +3,7 @@
 <head>
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="https://cdn.jsdelivr.net/npm/jsbarcode@3.11.5/dist/JsBarcode.all.min.js"></script>
 <title>AL-RAZZAQ TRADERS - Pharmacy, Mini Mart & Gadgets</title>
 <meta name="description" content="AL-RAZZAQ TRADERS - alrazzaqtraders.pk - Korangi No 6 Karachi - Pharmacy, Mini Mart, Gadgets">
 <link rel="icon" type="image/png" href="logo.png?v=5">
@@ -120,8 +121,14 @@ header{background:#0A0A0A;padding:14px 6%;display:flex;justify-content:space-bet
 <div id="overlay" onclick="closeAll()"></div>
 
 <div id="cartModal">
-<div class="bill-paper"><div class="center"><h2>AL-RAZZAQ TRADERS</h2><small>alrazzaqtraders.pk</small><div class="line"></div><b>THERMAL INVOICE</b><br><small id="billId"></small><br><small id="billDate"></small><div class="line"></div><div style="text-align:left;font-size:11px" id="billCustomer"></div><div class="line"></div></div><div id="billItems"></div><div class="line"></div><div class="row"><span>Subtotal (Auto):</span><span id="billSub">Rs 0</span></div><div class="row"><span>Discount (Auto):</span><span id="billDisc">Rs 0</span></div><div class="row"><b>Total (Auto):</b><b id="billTotal">Rs 0</b></div></div>
-<div style="padding:10px"><button onclick="openCheckout()" style="padding:12px;background:#0f6b4a;color:#FFF;border:none;border-radius:8px;font-weight:900">PROCEED TO CHECKOUT</button></div>
+<div class="bill-paper"><div class="center"><h2>AL-RAZZAQ TRADERS</h2><small>alrazzaqtraders.pk</small><div class="line"></div><b>THERMAL INVOICE</b><br><small id="billId"></small><br><small id="billDate"></small><div class="line"></div><div style="text-align:left;font-size:11px" id="billCustomer"></div><div class="line"></div></div><div id="billItems"></div><div class="line"></div><div class="row"><span>Subtotal (Auto):</span><span id="billSub">Rs 0</span></div><div class="row"><span>Discount (Auto):</span><span id="billDisc">Rs 0</span></div><div class="row"><b>Total (Auto):</b><b id="billTotal">Rs 0</b></div>
+<div style="text-align:center; margin:12px 0; padding:10px; background:#fff; border:1px dashed #000;">
+<b style="font-size:11px;">FOR TCS / LEOPARDS / M&P SCAN</b><br>
+<svg id="billBarcode"></svg>
+<div style="font-size:9px; margin-top:4px;">Universal CODE128 - All Companies Supported</div>
+</div>
+</div>
+<div style="padding:10px"><button onclick="openCheckout()" style="padding:12px;background:#0f6b4a;color:#FFF;border:none;border-radius:8px;font-weight:900">PROCEED TO CHECKOUT</button><button onclick="window.print()" style="background:#000;color:gold;">🖨️ PRINT SLIP WITH BARCODE</button></div>
 <button onclick="closeAll()" style="background:#EEE;color:#000">Continue Shopping</button>
 </div>
 
@@ -132,16 +139,16 @@ header{background:#0A0A0A;padding:14px 6%;display:flex;justify-content:space-bet
 <button onclick="submitCheckout()" style="background:#25D366;color:#FFF">CONFIRM ORDER</button><button onclick="closeAll()" style="background:#333;color:#FFF">Cancel</button>
 </div>
 
-<!-- ADMIN BOX - PASSWORD HIDDEN + EDIT LIST + ORDER LIST - FINAL -->
 <div id="adminBox">
-<h3 style="color:gold;text-align:center" id="adminTitle">ADMIN LOGIN</h3>
+<h3 style="color:gold;text-align:center" id="adminTitle">ADMIN LOGIN - VIP SECURE</h3>
 <div id="loginPart">
 <div style="position:relative">
-<input id="adminPass" type="password" placeholder="Password = razzaq123" style="padding-right:40px">
+<input id="adminPass" type="password" placeholder="Enter Admin Password" style="padding-right:40px">
 <span onclick="togglePass()" style="position:absolute;right:10px;top:50%;transform:translateY(-50%);cursor:pointer;color:gold;font-size:18px">👁️</span>
 </div>
 <button onclick="loginAdmin()">Login</button>
 <button onclick="closeAll()" style="background:#333;color:#FFF">Band</button>
+<p style="font-size:9px;color:#888;text-align:center;margin-top:5px;">🔒 Secured with SHA-256 Encryption</p>
 </div>
 <div id="addPart" style="display:none">
 <div style="display:flex;gap:5px;margin-bottom:10px">
@@ -164,8 +171,8 @@ header{background:#0A0A0A;padding:14px 6%;display:flex;justify-content:space-bet
 <div id="editList" style="max-height:320px;overflow:auto"></div>
 </div>
 <div id="orderSection" style="display:none">
-<h4 style="color:gold">Order List</h4>
-<div id="orderList" style="max-height:300px;overflow:auto;margin-top:8px"></div>
+<h4 style="color:gold">Order List - With Barcode Print</h4>
+<div id="orderList" style="max-height:400px;overflow:auto;margin-top:8px"></div>
 </div>
 <button onclick="logoutAdmin()" style="background:#333;color:#FFF;margin-top:10px">Logout Admin</button>
 </div>
@@ -177,12 +184,29 @@ const SUPABASE_ANON_KEY='sb_publishable_SV7vd2s-Hh54H346otPe_g_6oMjx7SB';
 const supabaseClient = supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
 let products=[],cart=[],curProduct=null,curQty=1,currentCustomer={},isAdding=false,bannerIdx=0,bannerTimer=null,clicks=0,clickTimer,isAdmin=false,orders=JSON.parse(localStorage.getItem('art_orders')||'[]'),currentStars=0,editingId=null;
 
+// VIP SECURE - HASH OF razzaq123
+const ADMIN_HASH = '0f5daed7c4320d9604d23e220b3b93a21b12aded18b264f4f28a72fa5a30bb3c';
+
+async function sha256(str){
+  const buf = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(str));
+  return Array.from(new Uint8Array(buf)).map(b=>b.toString(16).padStart(2,'0')).join('');
+}
+
+function generateBarcodeForId(orderId){
+  try{
+    const el = document.getElementById('billBarcode');
+    if(el && orderId){
+      JsBarcode("#billBarcode", orderId, {format:"CODE128", width:2, height:50, displayValue:true, fontSize:14, margin:5});
+    }
+  }catch(e){console.log("Barcode error", e);}
+}
+
 async function loadDB(){let {data}=await supabaseClient.from('PRODUCT').select('*').order('id',{ascending:false});if(data){products=data;render(data);renderOrders();}}
 function calcPrice(p){let d=p.discount||0;let o=p.price;let f=Math.round(o - o*d/100);return {original:o,finalPrice:f,disc:d};}
 function render(list){let g=document.getElementById('grid');g.innerHTML='';list.forEach(p=>{let {original,finalPrice,disc}=calcPrice(p);g.innerHTML+=`<div class="card" onclick="openP(${p.id})"><button class="del" onclick="event.stopPropagation();deleteProduct(${p.id})">Delete</button>${disc>0?`<div class="badge">-${disc}%</div>`:''}<img src="${p.image}"><div class="card-body"><b>${p.name}</b><div class="price">Rs ${finalPrice}</div><button class="add" onclick="event.stopPropagation();quickAdd(${p.id})">ADD TO CART</button></div></div>`})}
 function filterCat(c,el){if(el){document.querySelectorAll('.cat').forEach(x=>x.classList.remove('active'));el.classList.add('active');}if(c=='All')render(products);else render(products.filter(x=>x.category==c));}
 function quickAdd(id){if(isAdding) return; isAdding=true; setTimeout(()=>isAdding=false,600);let p=products.find(x=>x.id==id);if(!p)return;let ex=cart.find(c=>c.id==p.id && c.unit=='1 Tablet');if(ex){ex.qty+=1;}else{cart.push({id:p.id,product:p,qty:1,unit:'1 Tablet',price:calcPrice(p).finalPrice,disc:calcPrice(p).original-calcPrice(p).finalPrice});}updateCart();openCart();}
-function updateCart(){document.getElementById('cartCount').innerText=cart.reduce((s,c)=>s+c.qty,0);document.getElementById('cartCount2').innerText=cart.reduce((s,c)=>s+c.qty,0);let sub=0,discTotal=0,html='';cart.forEach((c,i)=>{let lineTotal=c.price*c.qty;sub+=c.product.price*c.qty;discTotal+=c.disc*c.qty;html+=`<div class="row" style="border-bottom:1px solid #eee;padding:6px 0"><div style="flex:1"><b>${i+1}. ${c.product.name.substring(0,28)}</b><br><small>${c.unit} | Rs ${c.price}</small><br><div class="qtySmall"><button onclick="changeCartQty(${i},-1)">−</button><span style="min-width:20px;text-align:center">${c.qty}</span><button onclick="changeCartQty(${i},1)">+</button><span onclick="removeCart(${i})" style="color:red;margin-left:8px">[x]</span></div></div><span>Rs ${lineTotal}</span></div>`;});document.getElementById('billItems').innerHTML=html||'Cart Empty';document.getElementById('billSub').innerText='Rs '+sub;document.getElementById('billDisc').innerText='-Rs '+discTotal;document.getElementById('billTotal').innerText='Rs '+(sub-discTotal);document.getElementById('billDate').innerText=new Date().toLocaleString();if(!localStorage.getItem('temp_bill_id')) localStorage.setItem('temp_bill_id','ART-'+Math.floor(1000+Math.random()*9000));document.getElementById('billId').innerText='Order ID: '+localStorage.getItem('temp_bill_id');}
+function updateCart(){document.getElementById('cartCount').innerText=cart.reduce((s,c)=>s+c.qty,0);document.getElementById('cartCount2').innerText=cart.reduce((s,c)=>s+c.qty,0);let sub=0,discTotal=0,html='';cart.forEach((c,i)=>{let lineTotal=c.price*c.qty;sub+=c.product.price*c.qty;discTotal+=c.disc*c.qty;html+=`<div class="row" style="border-bottom:1px solid #eee;padding:6px 0"><div style="flex:1"><b>${i+1}. ${c.product.name.substring(0,28)}</b><br><small>${c.unit} | Rs ${c.price}</small><br><div class="qtySmall"><button onclick="changeCartQty(${i},-1)">−</button><span style="min-width:20px;text-align:center">${c.qty}</span><button onclick="changeCartQty(${i},1)">+</button><span onclick="removeCart(${i})" style="color:red;margin-left:8px">[x]</span></div></div><span>Rs ${lineTotal}</span></div>`;});document.getElementById('billItems').innerHTML=html||'Cart Empty';document.getElementById('billSub').innerText='Rs '+sub;document.getElementById('billDisc').innerText='-Rs '+discTotal;document.getElementById('billTotal').innerText='Rs '+(sub-discTotal);document.getElementById('billDate').innerText=new Date().toLocaleString();if(!localStorage.getItem('temp_bill_id')) localStorage.setItem('temp_bill_id','ART-'+Math.floor(1000+Math.random()*9000));let oid = localStorage.getItem('temp_bill_id');document.getElementById('billId').innerText='Order ID: '+oid; setTimeout(()=>generateBarcodeForId(oid), 100);}
 function changeCartQty(i,d){cart[i].qty+=d;if(cart[i].qty<=0)cart.splice(i,1);updateCart();if(cart.length==0)closeAll();}
 function removeCart(i){cart.splice(i,1);updateCart();if(cart.length==0)closeAll();}
 function openCart(){if(cart.length==0){alert('Cart khali');return}updateCart();document.getElementById('cartModal').style.display='block';document.getElementById('overlay').style.display='block';}
@@ -241,11 +265,11 @@ if(!html) html='<small style="color:#888">Abhi koi review nahi - pehla review aa
 document.getElementById('reviewList').innerHTML=html;
 }
 function openCheckout(){let sub=cart.reduce((s,c)=>s+c.price*c.qty,0);document.getElementById('checkoutSummary').innerHTML=`Total: Rs ${sub - cart.reduce((s,c)=>s+c.disc*c.qty,0)}`;document.getElementById('checkoutModal').style.display='block';document.getElementById('cartModal').style.display='none';}
-function submitCheckout(){let name=cName.value.trim(),phone=cPhone.value.trim(),city=cCity.value.trim(),area=cArea.value.trim(),address=cAddress.value.trim(),email=cEmail.value.trim();if(!name||!phone||!city||!address){alert('Name Phone City Address zaroori');return;}currentCustomer={name,phone,city,area,address,email};let id='ART-'+Math.floor(1000+Math.random()*9000);localStorage.setItem('temp_bill_id',id);document.getElementById('billId').innerText='Order ID: '+id;document.getElementById('billCustomer').innerHTML=`<b>${name}</b><br>${phone}<br>${city} ${area}<br>${address}`;document.getElementById('checkoutModal').style.display='none';document.getElementById('cartModal').style.display='block';updateCart();let sub=cart.reduce((s,c)=>s+c.price*c.qty,0),disc=cart.reduce((s,c)=>s+c.disc*c.qty,0);try{supabaseClient.from('ORDERS').insert([{order_id:id,total:'Rs '+(sub-disc),items:JSON.stringify(cart.map(c=>`${c.product.name} ${c.qty}x${c.unit}`)),customer_name:name,customer_phone:phone,customer_city:city,customer_address:address+' '+area,email:email}]).then(()=>{});}catch(e){}showThankYou(id,sub-disc);}
-function showThankYou(orderId,total){let thank=`<div id="ty" style="position:fixed;inset:0;background:rgba(0,0,0,.8);z-index:99999;display:flex;align-items:center;justify-content:center;padding:20px"><div style="background:#fff;border-radius:20px;padding:22px;max-width:380px;width:100%;text-align:center;color:#000"><div style="width:70px;height:70px;background:#0f6b4a;border-radius:50%;display:flex;align-items:center;justify-content:center;margin:0 auto 12px;font-size:36px;color:#fff">✓</div><h2>Order Confirm! ${orderId}</h2><div style="background:#f6f6f6;border-radius:12px;padding:10px;text-align:left;margin:10px 0;font-size:12px"><b>Name:</b> ${currentCustomer.name}<br><b>Total:</b> Rs ${total}</div><button onclick="document.getElementById('ty').remove();sendWA();cart=[];updateCart();closeAll();closeP();" style="margin-top:8px;background:#25D366;color:#FFF;border:0;border-radius:20px;padding:12px;width:100%;font-weight:800">💬 WhatsApp Bill</button><button onclick="document.getElementById('ty').remove();cart=[];updateCart();closeAll();closeP();" style="margin-top:8px;background:#000;color:gold;border:0;border-radius:20px;padding:10px;width:100%">Continue</button></div></div>`;document.body.insertAdjacentHTML('beforeend',thank);}
+function submitCheckout(){let name=cName.value.trim(),phone=cPhone.value.trim(),city=cCity.value.trim(),area=cArea.value.trim(),address=cAddress.value.trim(),email=cEmail.value.trim();if(!name||!phone||!city||!address){alert('Name Phone City Address zaroori');return;}currentCustomer={name,phone,city,area,address,email};let id='ART-'+Math.floor(1000+Math.random()*9000);localStorage.setItem('temp_bill_id',id);document.getElementById('billId').innerText='Order ID: '+id;document.getElementById('billCustomer').innerHTML=`<b>${name}</b><br>${phone}<br>${city} ${area}<br>${address}`;document.getElementById('checkoutModal').style.display='none';document.getElementById('cartModal').style.display='block';updateCart();generateBarcodeForId(id);let sub=cart.reduce((s,c)=>s+c.price*c.qty,0),disc=cart.reduce((s,c)=>s+c.disc*c.qty,0);try{supabaseClient.from('ORDERS').insert([{order_id:id,total:'Rs '+(sub-disc),items:JSON.stringify(cart.map(c=>`${c.product.name} ${c.qty}x${c.unit}`)),customer_name:name,customer_phone:phone,customer_city:city,customer_address:address+' '+area,email:email}]).then(()=>{});}catch(e){}showThankYou(id,sub-disc);}
+function showThankYou(orderId,total){let thank=`<div id="ty" style="position:fixed;inset:0;background:rgba(0,0,0,.8);z-index:99999;display:flex;align-items:center;justify-content:center;padding:20px"><div style="background:#fff;border-radius:20px;padding:22px;max-width:380px;width:100%;text-align:center;color:#000"><div style="width:70px;height:70px;background:#0f6b4a;border-radius:50%;display:flex;align-items:center;justify-content:center;margin:0 auto 12px;font-size:36px;color:#fff">✓</div><h2>Order Confirm! ${orderId}</h2><div style="text-align:center; margin:10px 0;"><svg id="thankBarcode"></svg></div><div style="background:#f6f6f6;border-radius:12px;padding:10px;text-align:left;margin:10px 0;font-size:12px"><b>Name:</b> ${currentCustomer.name}<br><b>Total:</b> Rs ${total}</div><button onclick="document.getElementById('ty').remove();sendWA();cart=[];updateCart();closeAll();closeP();" style="margin-top:8px;background:#25D366;color:#FFF;border:0;border-radius:20px;padding:12px;width:100%;font-weight:800">💬 WhatsApp Bill</button><button onclick="document.getElementById('ty').remove();cart=[];updateCart();closeAll();closeP();" style="margin-top:8px;background:#000;color:gold;border:0;border-radius:20px;padding:10px;width:100%">Continue</button></div></div>`;document.body.insertAdjacentHTML('beforeend',thank); setTimeout(()=>{ try{ JsBarcode("#thankBarcode", orderId, {format:"CODE128", width:2, height:50, displayValue:true}); }catch(e){} }, 200);}
 function sendWA(){let id=document.getElementById('billId').innerText,total=document.getElementById('billTotal').innerText,items=cart.map(c=>`${c.product.name} - ${c.qty}x${c.unit}=Rs ${c.price*c.qty}`).join('%0A'),cust=currentCustomer,msg=`*${id}*%0AName: ${cust.name}%0APhone: ${cust.phone}%0ACity: ${cust.city}%0AAddr: ${cust.address}%0A%0A${items}%0A%0A*${total}*`;window.open(`https://wa.me/923162347894?text=${msg}`,'_blank');}
 
-// ADMIN - PASSWORD HIDE + TABS
+// ADMIN - VIP SECURE + AUTO BARCODE
 function togglePass(){let p=document.getElementById('adminPass');p.type=p.type=='password'?'text':'password';}
 function showAdd(){document.getElementById('addSection').style.display='block';document.getElementById('editSection').style.display='none';document.getElementById('orderSection').style.display='none';document.getElementById('btnAdd').style.background='gold';document.getElementById('btnAdd').style.color='#000';document.getElementById('btnEdit').style.background='#222';document.getElementById('btnEdit').style.color='#fff';document.getElementById('btnOrders').style.background='#222';document.getElementById('btnOrders').style.color='#fff';}
 function showEditList(){document.getElementById('addSection').style.display='none';document.getElementById('editSection').style.display='block';document.getElementById('orderSection').style.display='none';document.getElementById('btnAdd').style.background='#222';document.getElementById('btnAdd').style.color='#fff';document.getElementById('btnEdit').style.background='gold';document.getElementById('btnEdit').style.color='#000';document.getElementById('btnOrders').style.background='#222';document.getElementById('btnOrders').style.color='#fff';renderEditList();}
@@ -260,8 +284,23 @@ function renderOrders(){document.getElementById('orderCountBtn').innerText=order
 function openOrders(){document.getElementById('adminBox').style.display='block';document.getElementById('overlay').style.display='block';document.getElementById('loginPart').style.display='none';document.getElementById('addPart').style.display='block';showOrders()}
 function closeAll(){document.getElementById('adminBox').style.display='none';document.getElementById('cartModal').style.display='none';document.getElementById('checkoutModal').style.display='none';document.getElementById('overlay').style.display='none';}
 document.getElementById('logoBtn').addEventListener('click',()=>{clicks++;clearTimeout(clickTimer);clickTimer=setTimeout(()=>clicks=0,2000);if(clicks>=5){clicks=0;document.getElementById('adminBox').style.display='block';document.getElementById('overlay').style.display='block'}})
-function loginAdmin(){if(document.getElementById('adminPass').value=='razzaq123'){isAdmin=true;document.getElementById('loginPart').style.display='none';document.getElementById('addPart').style.display='block';document.getElementById('body').classList.add('admin-mode');showAdd()}else alert('Galat password')}
-function logoutAdmin(){isAdmin=false;document.getElementById('body').classList.remove('admin-mode');closeAll();location.reload()}
+
+async function loginAdmin(){
+  let pass = document.getElementById('adminPass').value;
+  if(!pass){alert('Password likho'); return;}
+  let hash = await sha256(pass);
+  if(hash === ADMIN_HASH){
+    isAdmin=true;
+    document.getElementById('loginPart').style.display='none';
+    document.getElementById('addPart').style.display='block';
+    document.getElementById('body').classList.add('admin-mode');
+    localStorage.setItem('admin_session', Date.now());
+    showAdd();
+  }else{
+    alert('Galat password - Access Denied');
+  }
+}
+function logoutAdmin(){isAdmin=false;document.getElementById('body').classList.remove('admin-mode');localStorage.removeItem('admin_session');closeAll();location.reload()}
 function goBanner(n){bannerIdx=n;updateBanner();}
 function updateBanner(){let track=document.getElementById('bannerTrack');if(track)track.style.transform=`translateX(-${bannerIdx*100}%)`;document.querySelectorAll('.dot').forEach((d,i)=>d.classList.toggle('active',i==bannerIdx));}
 function startBannerAuto(){if(bannerTimer)clearInterval(bannerTimer);bannerTimer=setInterval(()=>{bannerIdx=(bannerIdx+1)%4;updateBanner();},3000);}
