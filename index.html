@@ -318,7 +318,35 @@ if(!html) html='<small style="color:#888">Abhi koi review nahi - pehla review aa
 document.getElementById('reviewList').innerHTML=html;
 }
 function openCheckout(){let sub=cart.reduce((s,c)=>s+c.price*c.qty,0);document.getElementById('checkoutSummary').innerHTML=`Total: Rs ${sub - cart.reduce((s,c)=>s+c.disc*c.qty,0)}`;document.getElementById('checkoutModal').style.display='block';document.getElementById('cartModal').style.display='none';}
-function submitCheckout(){let name=cName.value.trim(),phone=cPhone.value.trim(),city=cCity.value.trim(),area=cArea.value.trim(),address=cAddress.value.trim(),email=cEmail.value.trim();if(!name||!phone||!city||!address){alert('Name Phone City Address zaroori');return;}currentCustomer={name,phone,city,area,address,email};let id='ART-'+Math.floor(1000+Math.random()*9000);localStorage.setItem('temp_bill_id',id);document.getElementById('billId').innerText='Order ID: '+id;document.getElementById('billCustomer').innerHTML=`<b>${name}</b><br>${phone}<br>${city} ${area}<br>${address}`;document.getElementById('checkoutModal').style.display='none';document.getElementById('cartModal').style.display='block';updateCart();generateBarcodeForId(id);let sub=cart.reduce((s,c)=>s+c.price*c.qty,0),disc=cart.reduce((s,c)=>s+c.disc*c.qty,0);try{supabaseClient.from('ORDERS').insert([{order_id:id,total:'Rs '+(sub-disc),items:JSON.stringify(cart.map(c=>`${c.product.name} ${c.qty}x${c.unit}`)),customer_name:name,customer_phone:phone,customer_city:city,customer_address:address+' '+area}]).then(({error})=>{ if(error) alert('Order save me masla: '+error.message); });}catch(e){}showThankYou(id,sub-disc);}
+async function submitCheckout(){
+  let name=cName.value.trim(),phone=cPhone.value.trim(),city=cCity.value.trim(),area=cArea.value.trim(),address=cAddress.value.trim(),email=cEmail.value.trim();
+  if(!name||!phone||!city||!address){alert('Name Phone City Address zaroori');return;}
+  currentCustomer={name,phone,city,area,address,email};
+  let id='ART-'+Math.floor(1000+Math.random()*9000);
+  localStorage.setItem('temp_bill_id',id);
+  document.getElementById('billId').innerText='Order ID: '+id;
+  document.getElementById('billCustomer').innerHTML=`<b>${name}</b><br>${phone}<br>${city} ${area}<br>${address}`;
+  document.getElementById('checkoutModal').style.display='none';
+  document.getElementById('cartModal').style.display='block';
+  updateCart(); generateBarcodeForId(id);
+  let sub=cart.reduce((s,c)=>s+c.price*c.qty,0),disc=cart.reduce((s,c)=>s+c.disc*c.qty,0);
+  let total='Rs '+(sub-disc);
+  let itemsStr=JSON.stringify(cart.map(c=>`${c.product.name} ${c.qty}x${c.unit}`));
+  let itemsArr=cart.map(c=>`${c.product.name} ${c.qty}x${c.unit}`);
+  try{
+    let old=JSON.parse(localStorage.getItem('art_orders')||'[]');
+    old.unshift({id:id,order_id:id,total:total,items:itemsArr,customer_name:name,customer_phone:phone,customer_city:city,customer_address:address+' '+area,date:new Date().toLocaleString(),created_at:new Date().toISOString()});
+    localStorage.setItem('art_orders',JSON.stringify(old));
+  }catch(e){}
+  try{
+    let {error}=await supabaseClient.from('ORDERS').insert([{order_id:id,total:total,items:itemsStr}]);
+    if(error){
+      let {error:error2}=await supabaseClient.from('ORDERS').insert([{order_id:id,total:total,items:itemsStr,customer_name:name,customer_phone:phone,customer_city:city,customer_address:address+' '+area}]);
+      if(error2) console.log('Supabase save fail, lekin Mobile me save ho gaya:', error2.message);
+    }
+  }catch(e){ console.log('Supabase Error, lekin Mobile me save hai:', e.message); }
+  showThankYou(id,sub-disc);
+}
 function showThankYou(orderId,total){let thank=`<div id="ty" style="position:fixed;inset:0;background:rgba(0,0,0,.8);z-index:99999;display:flex;align-items:center;justify-content:center;padding:20px"><div style="background:#fff;border-radius:20px;padding:22px;max-width:380px;width:100%;text-align:center;color:#000"><div style="width:70px;height:70px;background:#0f6b4a;border-radius:50%;display:flex;align-items:center;justify-content:center;margin:0 auto 12px;font-size:36px;color:#fff">✓</div><h2>Order Confirm! ${orderId}</h2><div style="text-align:center; margin:10px 0;"><svg id="thankBarcode"></svg></div><div style="background:#f6f6f6;border-radius:12px;padding:10px;text-align:left;margin:10px 0;font-size:12px"><b>Name:</b> ${currentCustomer.name}<br><b>Total:</b> Rs ${total}</div><button onclick="document.getElementById('ty').remove();sendWA();cart=[];updateCart();closeAll();closeP();" style="margin-top:8px;background:#25D366;color:#FFF;border:0;border-radius:20px;padding:12px;width:100%;font-weight:800">💬 WhatsApp Bill</button><button onclick="document.getElementById('ty').remove();cart=[];updateCart();closeAll();closeP();" style="margin-top:8px;background:#000;color:gold;border:0;border-radius:20px;padding:10px;width:100%">Continue</button></div></div>`;document.body.insertAdjacentHTML('beforeend',thank); setTimeout(()=>{ try{ JsBarcode("#thankBarcode", orderId, {format:"CODE128", width:2, height:50, displayValue:true}); }catch(e){} }, 200);}
 function sendWA(){let id=document.getElementById('billId').innerText,total=document.getElementById('billTotal').innerText,items=cart.map(c=>`${c.product.name} - ${c.qty}x${c.unit}=Rs ${c.price*c.qty}`).join('%0A'),cust=currentCustomer,msg=`*${id}*%0AName: ${cust.name}%0APhone: ${cust.phone}%0ACity: ${cust.city}%0AAddr: ${cust.address}%0A%0A${items}%0A%0A*${total}*`;window.open(`https://wa.me/923162347894?text=${msg}`,'_blank');}
 function togglePass(){let p=document.getElementById('adminPass');p.type=p.type=='password'?'text':'password';}
@@ -332,32 +360,33 @@ function cancelEdit(){editingId=null;document.getElementById('pName').value='';d
 async function addProduct(){let name=pName.value.trim(),price=parseInt(pPrice.value),discount=parseInt(pDiscount.value)||0,category=pCat.value,image=pImage.value.trim(),video=pVideo.value.trim(),description=pDesc.value.trim();if(!name||!price){msg.innerText='Name Price likho';return}if(editingId){let {error}=await supabaseClient.from('PRODUCT').update({name,price,discount,category,image,video,description}).eq('id',editingId);if(error){msg.innerText=error.message}else{msg.innerText='Updated: '+name;cancelEdit();loadDB();setTimeout(()=>showEditList(),500);}}else{let {error}=await supabaseClient.from('PRODUCT').insert([{name,price,discount,category,image,video,description}]);if(error){msg.innerText=error.message}else{msg.innerText='Added: '+name;pName.value='';pPrice.value='';pDiscount.value='';pImage.value='';pVideo.value='';pDesc.value='';loadDB();}}}
 async function deleteProduct(id){if(!isAdmin){alert('Admin login karo');return}if(!confirm('Delete karna hai?'))return;let {error}=await supabaseClient.from('PRODUCT').delete().eq('id',id);if(error)alert(error.message);else{loadDB();renderEditList();}}
 async function renderOrders(){
+  let all=[];
+  try{ let local=JSON.parse(localStorage.getItem('art_orders')||'[]'); all=all.concat(local); }catch(e){}
   try{
     let {data, error} = await supabaseClient.from('ORDERS').select('*').order('created_at',{ascending:false}).limit(50);
-    if(error) throw error;
-    if(!data || data.length==0){
-      document.getElementById('orderCountBtn').innerText='0';
-      document.getElementById('orderList').innerHTML='<small style="color:#888">Abhi koi order nahi hai. Supabase me ORDERS table check karo, RLS OFF hona chahiye.</small>';
-      return;
-    }
-    document.getElementById('orderCountBtn').innerText=data.length;
-    document.getElementById('orderList').innerHTML=data.map(o=>{
-      let items = o.items || '';
-      try{ let arr = JSON.parse(items); if(Array.isArray(arr)) items = arr.join(', '); }catch(e){}
-      let ph = (o.customer_phone||'').replace(/[^0-9]/g,'');
-      if(ph.startsWith('0')) ph = '92'+ph.substring(1);
-      return `<div style="background:#1a1a1a;padding:10px;border-radius:8px;margin:6px 0;font-size:11px;color:#fff;border:1px solid #333">
-      <b style="color:gold">${o.order_id || o.id}</b> - ${o.created_at ? new Date(o.created_at).toLocaleString() : ''}<br>
-      <b>Customer:</b> ${o.customer_name || ''} - ${o.customer_phone || ''}<br>
-      <b>City:</b> ${o.customer_city || ''} - ${o.customer_address || ''}<br>
-      <b>Items:</b> ${items}<br>
-      <b style="color:#25D366">Total: ${o.total || ''}</b><br>
-      <button onclick="window.open('https://wa.me/${ph}?text=${encodeURIComponent('Salam '+(o.customer_name||'')+', apka order '+(o.order_id||'')+' confirm ho gaya hai')}', '_blank')" style="margin-top:6px;padding:7px;background:#25D366;color:#fff;border:none;border-radius:6px;font-size:11px;">WhatsApp Karo</button>
-      </div>`;
-    }).join('');
-  }catch(e){
-    document.getElementById('orderList').innerHTML='<small style="color:red">Error: '+e.message+'<br>Supabase > ORDERS > RLS OFF karo</small>';
+    if(!error && data) all=all.concat(data);
+  }catch(e){}
+  let seen={}; all=all.filter(o=>{ let k=o.order_id||o.id; if(seen[k]) return false; seen[k]=true; return true; });
+  if(all.length==0){
+    document.getElementById('orderCountBtn').innerText='0';
+    document.getElementById('orderList').innerHTML='<small style="color:#888">Abhi koi order nahi hai</small>';
+    return;
   }
+  document.getElementById('orderCountBtn').innerText=all.length;
+  document.getElementById('orderList').innerHTML=all.map(o=>{
+    let items=o.items||'';
+    try{ let arr=JSON.parse(items); if(Array.isArray(arr)) items=arr.join(', '); }catch(e){ if(Array.isArray(items)) items=items.join(', '); }
+    let ph=(o.customer_phone||'').replace(/[^0-9]/g,'');
+    if(ph.startsWith('0')) ph='92'+ph.substring(1);
+    return `<div style="background:#1a1a1a;padding:10px;border-radius:8px;margin:6px 0;font-size:11px;color:#fff;border:1px solid #333">
+    <b style="color:gold">${o.order_id||o.id}</b> - ${o.created_at?new Date(o.created_at).toLocaleString():(o.date||'')}<br>
+    <b>Customer:</b> ${o.customer_name||' - '} - ${o.customer_phone||''}<br>
+    <b>City:</b> ${o.customer_city||''} - ${o.customer_address||''}<br>
+    <b>Items:</b> ${items}<br>
+    <b style="color:#25D366">Total: ${o.total||''}</b><br>
+    ${ph?`<button onclick="window.open('https://wa.me/${ph}?text=${encodeURIComponent('Salam '+(o.customer_name||'')+', apka order '+(o.order_id||'')+' confirm ho gaya hai')}', '_blank')" style="margin-top:6px;padding:7px;background:#25D366;color:#fff;border:none;border-radius:6px;font-size:11px;">WhatsApp Karo</button>`:''}
+    </div>`;
+  }).join('');
 }
 function openOrders(){document.getElementById('adminBox').style.display='block';document.getElementById('overlay').style.display='block';document.getElementById('loginPart').style.display='none';document.getElementById('addPart').style.display='block';showOrders()}
 function closeAll(){document.getElementById('adminBox').style.display='none';document.getElementById('cartModal').style.display='none';document.getElementById('checkoutModal').style.display='none';document.getElementById('overlay').style.display='none';}
@@ -405,7 +434,6 @@ function dealGo(){
   if(dealProduct){ openP(dealProduct.id); }
   else { document.getElementById('searchInput').value='5 in 1'; searchProduct(); document.getElementById('searchInput').scrollIntoView({behavior:'smooth'}); }
 }
-// Live Countdown Timer
 function startTimer(){
   let end = Date.now() + (20*3600 + 35*60 + 22)*1000;
   setInterval(()=>{
