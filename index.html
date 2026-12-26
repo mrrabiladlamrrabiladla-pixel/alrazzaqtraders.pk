@@ -1,63 +1,64 @@
 <!DOCTYPE html>
 <html lang="en"><head>
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light only">
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="https://cdn.jsdelivr.net/npm/jsbarcode@3.11.5/dist/JsBarcode.all.min.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
 <title>AL-RAZZAQ TRADERS - Korangi No 6 Karachi | Pharmacy, Mini Mart, Gadgets</title>
-<meta name="description" content="Al-Razzaq Traders Korangi No 6 Karachi - Pharmacy, Mini Mart, Gadgets, Kitchen. T9 Trimmer, Panadol, Shampoo Cash on Delivery All Pakistan. WhatsApp 0316-2347894">
-<meta property="og:title" content="AL-RAZZAQ TRADERS - Korangi No 6 Karachi"><meta property="og:url" content="https://alrazzaqtraders.pk/">
+<meta name="description" content="Al-Razzaq Traders Korangi No 6 Karachi - Pharmacy, Mini Mart, Gadgets, Kitchen. T9 Trimmer, Panadol, Shampoo COD All Pakistan. WhatsApp 0316-2347894">
 <link rel="canonical" href="https://alrazzaqtraders.pk/"><link rel="icon" href="logo.png">
 <style>
-:root{--gold:#D4AF37}*{margin:0;padding:0;box-sizing:border-box;font-family:Arial}
-body{background:#FFF;color:#111}
-#topBar{background:linear-gradient(90deg,#D4AF37,#F5D67B,#D4AF37);text-align:center;padding:8px;font-size:12px;font-weight:900;position:sticky;top:0;z-index:101}
-header{background:#FFF;padding:14px 6%;display:flex;justify-content:space-between;align-items:center;border-bottom:2px solid var(--gold);position:sticky;top:34px;z-index:100}
+:root{--gold:#D4AF37;color-scheme:light only}
+*{margin:0;padding:0;box-sizing:border-box;font-family:Arial}
+html,body{background:#FFF!important;color:#111!important}
+#topBar{background:linear-gradient(90deg,#D4AF37,#F5D67B,#D4AF37);text-align:center;padding:8px;font-size:12px;font-weight:900;position:sticky;top:0;z-index:101;color:#000}
+header{background:#FFF!important;padding:14px 6%;display:flex;justify-content:space-between;align-items:center;border-bottom:2px solid var(--gold);position:sticky;top:34px;z-index:100;color:#111!important}
 .logo{font-weight:900;font-size:19px;cursor:pointer;display:flex;gap:10px;align-items:center}.logo img{width:48px;height:48px;object-fit:contain;border-radius:50%;background:#000}.logo small{color:#B8860B;font-size:9px;display:block;letter-spacing:2px}
-#viewToggle{display:flex;gap:8px;padding:12px 6%;background:#FFF;position:sticky;top:108px;z-index:96}
+#viewToggle{display:flex;gap:8px;padding:12px 6%;background:#FFF!important;position:sticky;top:108px;z-index:96}
 #viewToggle button{flex:1;padding:13px;border-radius:30px;font-weight:900;border:2px solid #111;cursor:pointer}
 #btn3d{background:#111;color:#D4AF37}#btnShop{background:#FFF;color:#111}
-#store3d{height:calc(100vh - 176px);background:#FFF;position:relative}
-.zoom-box{position:relative;height:100%;overflow:hidden;display:flex;align-items:center;justify-content:center}
-#videoBar{position:absolute;top:0;left:0;height:5px;background:#D4AF37;width:0;z-index:6}
-#playBtn{position:absolute;top:14px;right:14px;background:#111;color:#D4AF37;border:1px solid #D4AF37;width:46px;height:46px;border-radius:50%;font-size:18px;z-index:6;cursor:pointer}
-#storeRooms{display:grid;grid-template-columns:1fr 1fr;gap:14px;width:92%;max-width:640px;transition:transform 1s ease;transform:perspective(900px) rotateX(18deg)}
-.room{background:#FFF;border:2px solid #111;border-radius:20px;padding:26px 10px;text-align:center;box-shadow:0 14px 0 #D4AF37;cursor:pointer}
-.room .ic{font-size:52px}.room b{display:block;font-size:18px;margin-top:8px}.room small{color:#B8860B;font-weight:800}
-.storeHead{grid-column:1/3;background:#111;color:#D4AF37;border-radius:20px;padding:16px;text-align:center}
-.storeHead img{width:64px;height:64px;object-fit:contain}.storeHead b{font-size:22px}
-#roomName{position:absolute;bottom:24px;left:50%;transform:translateX(-50%);background:#111;color:#D4AF37;border:1px solid #D4AF37;padding:11px 20px;border-radius:30px;font-weight:900;white-space:nowrap;cursor:pointer;z-index:5}
-.bannerWrap{position:relative;overflow:hidden;margin:14px 6%;border-radius:20px;height:420px;border:1px solid #EEE;display:none}
+#store3d{height:520vh;background:#FFF!important;position:relative}
+.zoom-box{position:sticky;top:176px;height:calc(100vh - 176px);overflow:hidden;background:#FFF!important}
+#sceneImg{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:#FFF!important;will-change:transform}
+#flash{position:absolute;inset:0;background:#FFF;opacity:0;pointer-events:none;z-index:4}
+#sceneTitle{position:absolute;left:16px;bottom:86px;color:#111!important;font-size:30px;font-weight:900;z-index:5;text-shadow:0 2px 0 #FFF}
+#sceneTitle small{display:block;font-size:13px;color:#B8860B}
+#miniMap{position:absolute;top:14px;left:14px;width:92px;border:2px solid #111;border-radius:12px;z-index:6;background:#FFF}
+#scrollHint{position:absolute;top:14px;right:14px;background:#111;color:#D4AF37;padding:8px 12px;border-radius:20px;font-size:12px;font-weight:900;z-index:6}
+#roomNav{position:absolute;bottom:18px;left:50%;transform:translateX(-50%);display:flex;gap:6px;background:#111;padding:6px;border-radius:30px;z-index:6;max-width:96%;overflow-x:auto}
+#roomNav button{border:none;background:transparent;color:#FFF;padding:8px 12px;border-radius:20px;font-weight:800;white-space:nowrap;cursor:pointer}
+#roomNav button.active{background:#D4AF37;color:#111}
+.bannerWrap{position:relative;overflow:hidden;margin:14px 6%;border-radius:20px;height:420px;border:1px solid #EEE;display:none;background:#FFF!important}
 .bannerTrack{display:flex;transition:transform .6s;height:100%}.bannerSlide{min-width:100%;position:relative;cursor:pointer}
-.bannerSlide img{width:100%;height:100%;object-fit:contain}.bannerSlide .txt{position:absolute;bottom:16px;left:16px;right:16px;background:rgba(0,0,0,.9);color:#FFF;padding:12px;border-radius:16px;font-weight:800;display:flex;justify-content:space-between}
-.bannerDots{position:absolute;bottom:62px;left:50%;transform:translateX(-50%);display:flex;gap:6px}.dot{width:10px;height:10px;border-radius:50%;background:#CCC}.dot.active{background:var(--gold);width:26px;border-radius:10px}
-#searchWrap{padding:12px 6%;gap:8px;background:#FFF;display:none}#trackWrap{padding:0 6%;display:none}
-.cats{gap:8px;padding:12px 6%;overflow-x:auto;display:none}.cat{padding:10px 18px;background:#F5F5F5;border:1px solid #E0E0E0;border-radius:25px;font-size:12px;font-weight:800;white-space:nowrap;cursor:pointer}.cat.active{background:#111;color:var(--gold)}
-#sections{display:none}.sec{padding:28px 4% 10px;margin:18px 3% 0;border:1px solid #EEE;border-radius:24px}
-.secHead{text-align:center}.secHead h2{font-size:32px;font-weight:900}.secHead .line{width:80px;height:5px;background:#C9A227;margin:12px auto;border-radius:10px}.secHead p{color:#444;margin:8px 0 14px}
+.bannerSlide img{width:100%;height:100%;object-fit:contain;background:#FFF}.bannerSlide .txt{position:absolute;bottom:16px;left:16px;right:16px;background:rgba(0,0,0,.9);color:#FFF;padding:12px;border-radius:16px;font-weight:800;display:flex;justify-content:space-between}
+#searchWrap{padding:12px 6%;gap:8px;background:#FFF!important;display:none}#trackWrap{padding:0 6%;display:none;background:#FFF!important}
+.cats{gap:8px;padding:12px 6%;overflow-x:auto;display:none;background:#FFF!important}.cat{padding:10px 18px;background:#F5F5F5!important;color:#111!important;border:1px solid #E0E0E0;border-radius:25px;font-size:12px;font-weight:800;white-space:nowrap;cursor:pointer}.cat.active{background:#111!important;color:var(--gold)!important}
+#sections{display:none;background:#FFF!important}.sec{padding:28px 4% 10px;margin:18px 3% 0;border:1px solid #EEE;border-radius:24px;background:#FFF!important;color:#111!important}
+.secHead{text-align:center}.secHead h2{font-size:32px;font-weight:900;color:#111!important}.secHead .line{width:80px;height:5px;background:#C9A227;margin:12px auto;border-radius:10px}.secHead p{color:#444;margin:8px 0 14px}
 .viewAll{display:inline-block;padding:9px 22px;border-radius:25px;color:#D4AF37;font-size:12px;font-weight:700;cursor:pointer;background:#111}
 .grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;padding:14px 0}
-.card{border-radius:20px;overflow:hidden;position:relative;cursor:pointer;border:1px solid #E5E5E5}.card img{width:100%;height:180px;object-fit:contain;padding:10px}
-.card-body{padding:12px}.card-body b{font-size:14px;display:block;min-height:38px}.stars{color:#D4AF37;font-size:12px;margin:6px 0}
+.card{border-radius:20px;overflow:hidden;position:relative;cursor:pointer;border:1px solid #E5E5E5;background:#FFF!important;color:#111!important}.card img{width:100%;height:180px;object-fit:contain;padding:10px;background:#FFF}
+.card-body{padding:12px}.card-body b{font-size:14px;display:block;min-height:38px;color:#111!important}.stars{color:#D4AF37;font-size:12px;margin:6px 0}
 .price .old{color:#888;text-decoration:line-through;margin-right:8px}.price .new{color:#B8860B;font-weight:900}
 .badge{position:absolute;top:10px;left:10px;background:#111;color:#D4AF37;padding:6px 10px;border-radius:8px;font-weight:800;z-index:2}
 .add{width:100%;margin-top:8px;padding:11px;background:#111;color:#D4AF37;border:1px solid #D4AF37;border-radius:25px;font-weight:800;cursor:pointer}
-.buy{width:100%;margin-top:8px;padding:11px;background:#FFF;border:1px solid #CCC;border-radius:25px;font-weight:700;cursor:pointer}
-#productPage{display:none;position:fixed;inset:0;background:#FFF;z-index:1000;overflow-y:auto;padding-bottom:90px}
-.p-img{width:100%;height:360px;object-fit:contain}.p-body{padding:12px 6%}.p-t{font-size:22px;font-weight:900}.p-price .new{font-size:24px;color:#B8860B;font-weight:900}
-.qtyB{display:flex;gap:10px;margin:14px 0}.qtyBtn{width:80px;height:44px;border-radius:12px;background:#111;color:var(--gold);font-size:22px;border:1px solid gold}#qty{width:80px;height:44px;border:1px solid #DDD;border-radius:12px;display:flex;align-items:center;justify-content:center;font-weight:800}
-.unitBox{margin:12px 0;display:flex;gap:8px;background:#FFF8E1;padding:12px;border-radius:14px;border:1px solid #D4AF37}.unitBox select{padding:8px;border-radius:8px}
+.buy{width:100%;margin-top:8px;padding:11px;background:#FFF!important;color:#111!important;border:1px solid #CCC;border-radius:25px;font-weight:700;cursor:pointer}
+#productPage{display:none;position:fixed;inset:0;background:#FFF!important;color:#111!important;z-index:1000;overflow-y:auto;padding-bottom:90px}
+.p-img{width:100%;height:360px;object-fit:contain;background:#FFF}.p-body{padding:12px 6%}.p-t{font-size:22px;font-weight:900}.p-price .new{font-size:24px;color:#B8860B;font-weight:900}
+.qtyB{display:flex;gap:10px;margin:14px 0}.qtyBtn{width:80px;height:44px;border-radius:12px;background:#111;color:var(--gold);font-size:22px;border:1px solid gold}#qty{width:80px;height:44px;border:1px solid #DDD;border-radius:12px;display:flex;align-items:center;justify-content:center;font-weight:800;background:#FFF!important;color:#111!important}
+.unitBox{margin:12px 0;display:flex;gap:8px;background:#FFF8E1!important;padding:12px;border-radius:14px;border:1px solid #D4AF37}
 .timer{background:#111;color:var(--gold);border-radius:14px;padding:13px;display:flex;justify-content:space-between;margin:12px 0}
-.bottom{position:fixed;bottom:0;left:0;right:0;background:#FFF;padding:10px 4%;display:flex;gap:8px;z-index:1001}.bottom button{flex:1;padding:14px 4px;border:none;border-radius:25px;font-weight:900}.bottom .add{background:#111;color:#D4AF37;margin:0}.bottom .buy2{background:#D4AF37}.bottom .shareBtn{background:#25D366;color:#FFF}
+.bottom{position:fixed;bottom:0;left:0;right:0;background:#FFF!important;padding:10px 4%;display:flex;gap:8px;z-index:1001}.bottom button{flex:1;padding:14px 4px;border:none;border-radius:25px;font-weight:900}.bottom .add{background:#111;color:#D4AF37;margin:0}.bottom .buy2{background:#D4AF37;color:#111}.bottom .shareBtn{background:#25D366;color:#FFF}
 .back{position:absolute;top:10px;left:10px;background:#111;color:#D4AF37;width:38px;height:38px;border-radius:50%;display:flex;align-items:center;justify-content:center;cursor:pointer;z-index:2}
 #cartBox{position:fixed;bottom:20px;right:20px;background:#111;color:var(--gold);border:2px solid var(--gold);padding:13px 20px;border-radius:30px;font-weight:900;z-index:99;cursor:pointer}
 #overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,.7);z-index:998}
-#cartModal,#checkoutModal,#adminBox{display:none;position:fixed;top:50%;left:50%;transform:translate(-50%,-50%);background:#FFF;border:2px solid gold;border-radius:18px;padding:16px;width:94%;max-width:430px;z-index:999;max-height:92vh;overflow:auto}
+#cartModal,#checkoutModal,#adminBox{display:none;position:fixed;top:50%;left:50%;transform:translate(-50%,-50%);background:#FFF!important;color:#111!important;border:2px solid gold;border-radius:18px;padding:16px;width:94%;max-width:430px;z-index:999;max-height:92vh;overflow:auto}
 #adminBox{max-width:980px;width:96%}
-input,textarea,select{width:100%;padding:11px;margin:5px 0;border:1px solid #ddd;border-radius:10px}
-#cartModal button,#checkoutModal button,#adminBox button{width:100%;padding:11px;background:linear-gradient(135deg,#D4AF37,#F5D67B);font-weight:900;border:none;border-radius:10px;margin-top:6px;cursor:pointer}
-.bill-paper{font-family:monospace;padding:14px;font-size:12px;border:1px dashed #000;border-radius:10px}.center{text-align:center}.line{border-top:1px dashed #000;margin:8px 0}.row{display:flex;justify-content:space-between;margin:6px 0}
+input,textarea,select{width:100%;padding:11px;margin:5px 0;border:1px solid #ddd;border-radius:10px;background:#FFF!important;color:#111!important}
+#cartModal button,#checkoutModal button,#adminBox button{width:100%;padding:11px;background:linear-gradient(135deg,#D4AF37,#F5D67B);color:#111;font-weight:900;border:none;border-radius:10px;margin-top:6px;cursor:pointer}
+.bill-paper{font-family:monospace;padding:14px;font-size:12px;border:1px dashed #000;border-radius:10px;background:#FFF!important;color:#111!important}.center{text-align:center}.line{border-top:1px dashed #000;margin:8px 0}.row{display:flex;justify-content:space-between;margin:6px 0}
 #waFloat{position:fixed;bottom:85px;left:14px;background:#25D366;color:#fff;width:56px;height:56px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:28px;z-index:9999;text-decoration:none}
 #callFloat{position:fixed;bottom:150px;left:14px;background:#111;color:#D4AF37;width:56px;height:56px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:24px;z-index:9999;text-decoration:none;border:2px solid #D4AF37}
 .admin10{display:grid;grid-template-columns:1fr 1fr;gap:6px}.admin10 button{background:#222!important;color:#fff!important}
@@ -68,15 +69,14 @@ input,textarea,select{width:100%;padding:11px;margin:5px 0;border:1px solid #ddd
 <header><div class="logo" id="logoBtn"><img src="logo.png"><span>AL-RAZZAQ TRADERS<small>alrazzaqtraders.pk • Korangi No 6</small></span></div><div style="color:#B8860B;font-weight:900;cursor:pointer" onclick="openCart()">🛒 Cart (<span id="cartCount">0</span>)</div></header>
 <div id="viewToggle"><button id="btn3d" onclick="show3D()">👑 3D Virtual Store</button><button id="btnShop" onclick="showShop()">Shop All Products</button></div>
 
-<section id="store3d"><div class="zoom-box"><div id="videoBar"></div><button id="playBtn" onclick="toggleVideo()">⏸</button><div id="storeRooms">
-<div class="storeHead"><img src="logo.png"><br><b>AL-RAZZAQ TRADERS</b><br><small>Korangi No 6 Karachi</small></div>
-<div class="room" onclick="roomGo('PHARMACY')"><div class="ic">💊</div><b>PHARMACY</b><small>Panadol, Syrup</small></div>
-<div class="room" onclick="roomGo('MINI MART')"><div class="ic">🛒</div><b>MINI MART</b><small>Shampoo, Roz ka Saman</small></div>
-<div class="room" onclick="roomGo('GADGETS')"><div class="ic">⚡</div><b>GADGETS</b><small>T9 Trimmer</small></div>
-<div class="room" onclick="roomGo('KITCHEN')"><div class="ic">🍳</div><b>KITCHEN</b><small>Shoe Rack, Home</small></div>
-</div><div id="roomName" onclick="roomClick()">▶ Video Chal Raha Hai</div></div></section>
+<section id="store3d"><div class="zoom-box">
+<img id="miniMap" src="gate.webp"><div id="scrollHint">⬇ Scroll Karo, Andar Chalo</div>
+<img id="sceneImg" src="gate.webp" onclick="roomClick()"><div id="flash"></div>
+<div id="sceneTitle">AL-RAZZAQ TRADERS<small>Gate se andar chalo</small></div>
+<div id="roomNav"><button data-i="0" class="active" onclick="goScene(0)">Gate</button><button data-i="1" onclick="goScene(1)">Pharmacy</button><button data-i="2" onclick="goScene(2)">Gadgets</button><button data-i="3" onclick="goScene(3)">Kitchen</button><button onclick="showShop()">Shop All Products</button></div>
+</div></section>
 
-<div class="bannerWrap" id="bannerWrap"><div class="bannerTrack" id="bannerTrack"></div><div class="bannerDots" id="bannerDots"></div></div>
+<div class="bannerWrap" id="bannerWrap"><div class="bannerTrack" id="bannerTrack"></div></div>
 <div id="searchWrap"><input id="searchInput" placeholder="🔍 Search - T9 Trimmer, Panadol..." style="flex:1;border:2px solid #D4AF37;border-radius:30px"><button onclick="searchProduct()" style="padding:13px 20px;background:#111;color:#D4AF37;border:none;border-radius:30px;font-weight:800">SEARCH</button></div>
 <div id="trackWrap"><input id="trackInput" placeholder="Order Track ART-1234" style="width:70%"><button onclick="trackOrder()" style="padding:11px;background:#111;color:#D4AF37;border:none;border-radius:20px">TRACK</button><div id="trackResult"></div></div>
 <div class="cats" id="cats"><div class="cat active" onclick="filterCat('All',this)">✨ All</div><div class="cat" onclick="filterCat('PHARMACY',this)">💊 PHARMACY</div><div class="cat" onclick="filterCat('MINI MART',this)">🛒 MINI MART</div><div class="cat" onclick="filterCat('GADGETS',this)">⚡ GADGETS</div><div class="cat" onclick="filterCat('KITCHEN',this)">🍳 KITCHEN</div></div>
@@ -101,27 +101,29 @@ input,textarea,select{width:100%;padding:11px;margin:5px 0;border:1px solid #ddd
 <script>
 const supabaseClient=supabase.createClient('https://mvqeqblkdhyizeopxiel.supabase.co','sb_publishable_SV7vd2s-Hh54H346otPe_g_6oMjx7SB');
 let db=null;try{firebase.initializeApp({apiKey:"AIzaSyDypuJF4icu4z2zZ31Q8ncXoQ30Hw_KNzY",authDomain:"alrazzaqtraders-d4dc4.firebaseapp.com",projectId:"alrazzaqtraders-d4dc4",storageBucket:"alrazzaqtraders-d4dc4.firebasestorage.app",messagingSenderId:"423391991174",appId:"1:423391991174:web:cc035abc9b7a3aab530807"});db=firebase.firestore();}catch(e){}
-let products=[],cart=[],curProduct=null,curQty=1,currentCustomer={},bannerIdx=0,clicks=0,clickTimer,currentStars=0,editingId=null,aiData={},reviewsCache={},curRoom=null;
+let products=[],cart=[],curProduct=null,curQty=1,currentCustomer={},bannerIdx=0,clicks=0,clickTimer,currentStars=0,editingId=null,aiData={},curRoom=null,curScene=-1;
 function showShop(){store3d.style.display='none';bannerWrap.style.display='block';searchWrap.style.display='flex';trackWrap.style.display='block';cats.style.display='flex';sections.style.display='block';btnShop.style.background='#111';btnShop.style.color='#D4AF37';btn3d.style.background='#FFF';btn3d.style.color='#111';scrollTo(0,0);}
-function show3D(){store3d.style.display='block';bannerWrap.style.display='none';searchWrap.style.display='none';trackWrap.style.display='none';cats.style.display='none';sections.style.display='none';btn3d.style.background='#111';btn3d.style.color='#D4AF37';btnShop.style.background='#FFF';btnShop.style.color='#111';scrollTo(0,0);startVideo();}
+function show3D(){store3d.style.display='block';bannerWrap.style.display='none';searchWrap.style.display='none';trackWrap.style.display='none';cats.style.display='none';sections.style.display='none';btn3d.style.background='#111';btn3d.style.color='#D4AF37';btnShop.style.background='#FFF';btnShop.style.color='#111';scrollTo(0,0);curScene=-1;walkIn();}
 function roomGo(c){showShop();filterCat(c,null);}
-function roomClick(){curRoom?roomGo(curRoom):showShop();}
-const rooms=[{x:'50%',y:'50%',s:1,t:'🏪 AL-RAZZAQ TRADERS',c:null},{x:'28%',y:'38%',s:2.1,t:'💊 PHARMACY - Click Karo',c:'PHARMACY'},{x:'72%',y:'38%',s:2.1,t:'🛒 MINI MART - Click Karo',c:'MINI MART'},{x:'28%',y:'72%',s:2.1,t:'⚡ GADGETS - Click Karo',c:'GADGETS'},{x:'72%',y:'72%',s:2.1,t:'🍳 KITCHEN - Click Karo',c:'KITCHEN'}];
-let videoIdx=0,videoPlay=true,videoTimer=null,barTimer=null,barP=0;
-function playRoom(){let r=rooms[videoIdx];curRoom=r.c;storeRooms.style.transformOrigin=r.x+' '+r.y;storeRooms.style.transform='perspective(900px) rotateX(18deg) scale('+r.s+')';roomName.textContent=r.t;barP=0;clearInterval(barTimer);barTimer=setInterval(()=>{if(videoPlay){barP+=2;videoBar.style.width=Math.min(100,barP)+'%';}},50);}
-function startVideo(){clearInterval(videoTimer);playRoom();videoTimer=setInterval(()=>{if(videoPlay){videoIdx=(videoIdx+1)%rooms.length;playRoom();}},2600);}
-function toggleVideo(){videoPlay=!videoPlay;playBtn.textContent=videoPlay?'⏸':'▶';}
+function roomClick(){curRoom?roomGo(curRoom):goScene(1);}
+const scenes=[{img:'gate.webp',title:'AL-RAZZAQ TRADERS',sub:'Gate se andar chalo',c:null},{img:'pharmacy.webp',title:'PHARMACY',sub:'Panadol, Syrup - Click karo',c:'PHARMACY'},{img:'gadgets.webp',title:'GADGETS',sub:'T9 Trimmer - Click karo',c:'GADGETS'},{img:'kitchen.webp',title:'KITCHEN ITEMS',sub:'Shoe Rack, Home - Click karo',c:'KITCHEN'}];
+scenes.forEach(s=>{let i=new Image();i.src=s.img;});
+function goScene(i){let sec=document.getElementById('store3d');window.scrollTo({top:sec.offsetTop+(sec.offsetHeight-innerHeight)*(i/(scenes.length-1)),behavior:'smooth'});}
+function walkIn(){let sec=document.getElementById('store3d');if(!sec||sec.style.display=='none')return;let r=sec.getBoundingClientRect();let p=Math.min(1,Math.max(0,-r.top/(sec.offsetHeight-innerHeight)));let img=document.getElementById('sceneImg'),flash=document.getElementById('flash');
+if(p<0.22){let z=p/0.22;if(curScene!=0){curScene=0;img.src='gate.webp';curRoom=null;sceneTitle.innerHTML='AL-RAZZAQ TRADERS<small>Gate se andar chalo</small>';document.querySelectorAll('#roomNav button').forEach(b=>b.classList.toggle('active',b.dataset.i=='0'));}img.style.transformOrigin='50% 58%';img.style.transform='scale('+(1+z*1.9)+')';flash.style.opacity=z>0.85?(z-0.85)*6:0;}
+else{flash.style.opacity=0;let q=(p-0.22)/0.78,i=Math.min(2,Math.floor(q*3)),local=q*3-i,sc=scenes[i+1];if(curScene!=i+1){curScene=i+1;img.src=sc.img;curRoom=sc.c;sceneTitle.innerHTML=sc.title+'<small>'+sc.sub+'</small>';document.querySelectorAll('#roomNav button').forEach(b=>b.classList.toggle('active',b.dataset.i==curScene));}img.style.transformOrigin='50% 50%';img.style.transform='scale('+(1.05+local*0.35)+') translateX('+((0.5-local)*36)+'px)';}}
+addEventListener('scroll',walkIn,{passive:true});
 function seoSlug(s){return String(s||'').toLowerCase().replace(/[^a-z0-9]+/g,'-');}
 function calcPrice(p){let d=p.discount||0;return{original:p.price,finalPrice:Math.round(p.price-p.price*d/100),disc:d};}
-function videoHTML(u){if(!u)return'';let m=u.match(/(?:v=|youtu\.be\/|embed\/)([A-Za-z0-9_-]{11})/);return m?`<iframe src="https://www.youtube.com/embed/${m[1]}" style="width:100%;height:220px;border:none;border-radius:12px" allowfullscreen></iframe>`:`<a href="${u}">▶ Video</a>`;}
+function videoHTML(u){if(!u)return'';let m=u.match(/(?:v=|youtu\.be\/|embed\/)([A-Za-z0-9_-]{11})/);return m?`<iframe src="https://www.youtube.com/embed/${m[1]}" style="width:100%;height:220px;border:none;border-radius:12px" allowfullscreen></iframe>`:'';}
 async function loadDB(){try{let{data}=await supabaseClient.from('PRODUCT').select('*').order('id',{ascending:false});if(data){products=data;renderSections(products);updateBanner();seoMake();let q=new URLSearchParams(location.search).get('product');if(q&&parseInt(q)){showShop();openP(parseInt(q));}}}catch(e){}}
-function seoMake(){let old=document.getElementById('seoBox');if(old)old.remove();let b=document.createElement('div');b.id='seoBox';b.style.cssText='padding:20px 6%;font-size:12px;line-height:22px;margin:18px 3%;border:1px solid #EEE;border-radius:24px';b.innerHTML='<h2>Al-Razzaq Traders Korangi No 6 Karachi</h2>'+products.filter(p=>p.active!==false).map(p=>`<a href="/?product=${p.id}-${seoSlug(p.name)}" onclick="event.preventDefault();showShop();openP(${p.id})" style="color:#B8860B">${p.name} - Rs ${calcPrice(p).finalPrice}</a><br>`).join('');document.body.appendChild(b);}
+function seoMake(){let old=document.getElementById('seoBox');if(old)old.remove();let b=document.createElement('div');b.id='seoBox';b.style.cssText='padding:20px 6%;font-size:12px;line-height:22px;margin:18px 3%;border:1px solid #EEE;border-radius:24px;background:#FFF;color:#111';b.innerHTML='<h2>Al-Razzaq Traders Korangi No 6 Karachi</h2>'+products.filter(p=>p.active!==false).map(p=>`<a href="/?product=${p.id}-${seoSlug(p.name)}" onclick="event.preventDefault();showShop();openP(${p.id})" style="color:#B8860B">${p.name} - Rs ${calcPrice(p).finalPrice}</a><br>`).join('');document.body.appendChild(b);}
 const THEME={'PHARMACY':['💊 Health & Beauty','Pharmacy Original'],'MINI MART':['🛒 Mini Mart','Roz ka saman'],'GADGETS':['⚡ Electronics','Gadgets'],'KITCHEN':['🍳 Kitchen Deals','Home products']};
 function cardHTML(p){let{original,finalPrice,disc}=calcPrice(p);return`<div class="card" onclick="openP(${p.id})">${disc?`<div class="badge">-${disc}%</div>`:''}<img src="${p.image}" loading="lazy"><div class="card-body"><b>${p.name}</b><div class="stars">★★★★★</div><div class="price">${disc?`<span class="old">Rs ${original}</span>`:''}<span class="new">Rs ${finalPrice}</span></div><button class="add" onclick="event.stopPropagation();quickAdd(${p.id})">ADD TO CART</button><button class="buy" onclick="event.stopPropagation();cart=[];quickAdd(${p.id})">BUY NOW</button></div></div>`;}
 function renderSections(list){list=list.filter(p=>p.active!==false);sections.innerHTML=[...new Set(list.map(p=>p.category||'MINI MART'))].map(c=>`<div class="sec"><div class="secHead"><h2>${(THEME[c]||[c])[0]}</h2><div class="line"></div><p>${(THEME[c]||['',''])[1]}</p><div class="viewAll" onclick="filterCat('${c}',null)">VIEW ALL →</div></div><div class="grid">${list.filter(p=>(p.category||'MINI MART')==c).map(cardHTML).join('')}</div></div>`).join('')||'<p style="text-align:center;padding:30px">Koi product nahi</p>';}
 function searchProduct(){let q=searchInput.value.toLowerCase();renderSections(q?products.filter(p=>p.name.toLowerCase().includes(q)):products);}
 function filterCat(c,el){document.querySelectorAll('.cat').forEach(x=>x.classList.remove('active'));if(el)el.classList.add('active');renderSections(c=='All'?products:products.filter(x=>x.category==c));}
-function updateBanner(){let a=products.filter(p=>p.active!==false).slice(0,4);bannerTrack.innerHTML=a.map(p=>`<div class="bannerSlide" onclick="openP(${p.id})"><img src="${p.image}"><div class="txt"><span>${p.name} Rs ${calcPrice(p).finalPrice}</span><span>SHOP NOW →</span></div></div>`).join('');bannerDots.innerHTML=a.map((_,i)=>`<div class="dot ${i==0?'active':''}"></div>`).join('');}
+function updateBanner(){let a=products.filter(p=>p.active!==false).slice(0,4);bannerTrack.innerHTML=a.map(p=>`<div class="bannerSlide" onclick="openP(${p.id})"><img src="${p.image}"><div class="txt"><span>${p.name} Rs ${calcPrice(p).finalPrice}</span><span>SHOP NOW →</span></div></div>`).join('');}
 setInterval(()=>{let a=products.filter(p=>p.active!==false);if(a.length>1){bannerIdx=(bannerIdx+1)%Math.min(4,a.length);bannerTrack.style.transform=`translateX(-${bannerIdx*100}%)`;}},3500);
 function quickAdd(id){let p=products.find(x=>x.id==id),ex=cart.find(c=>c.id==id);ex?ex.qty++:cart.push({id,product:p,qty:1,unit:'1 Pcs',price:calcPrice(p).finalPrice,disc:calcPrice(p).original-calcPrice(p).finalPrice});updateCart();openCart();}
 function getTotals(){let o=0,d=0;cart.forEach(c=>{o+=c.product.price*c.qty;d+=c.disc*c.qty;});let fin=o-d,del=currentCustomer.city?(currentCustomer.city.toLowerCase().includes('karachi')?150:350):0;if(fin>=1500&&(currentCustomer.city||'').toLowerCase().includes('karachi'))del=0;return{o,d,fin,del,total:fin+del};}
@@ -132,7 +134,7 @@ function openP(id){let p=products.find(x=>x.id==id);if(!p)return;curProduct=p;cu
 function closeP(){productPage.style.display='none';try{history.pushState({},'','/');}catch(e){}}
 function chgQ(d){curQty=Math.max(1,curQty+d);qty.innerText=curQty;}
 function addCartFromDetail(){let unit=pUnitQty.value+' '+pUnitType.value,ex=cart.find(c=>c.id==curProduct.id&&c.unit==unit);ex?ex.qty+=curQty:cart.push({id:curProduct.id,product:curProduct,qty:curQty,unit,price:calcPrice(curProduct).finalPrice,disc:calcPrice(curProduct).original-calcPrice(curProduct).finalPrice});updateCart();openCart();}
-function shareProduct(){let link='https://alrazzaqtraders.pk/?product='+curProduct.id+'-'+seoSlug(curProduct.name);navigator.share?navigator.share({title:curProduct.name,text:curProduct.name+' '+link,url:link}):window.open('https://wa.me/?text='+encodeURIComponent(link));}
+function shareProduct(){let link='https://alrazzaqtraders.pk/?product='+curProduct.id+'-'+seoSlug(curProduct.name);navigator.share?navigator.share({title:curProduct.name,text:link,url:link}):window.open('https://wa.me/?text='+encodeURIComponent(link));}
 function setStar(n){currentStars=n;document.querySelectorAll('#starBox span').forEach((s,i)=>s.style.color=i<n?'#D4AF37':'#ddd');}
 async function submitReview(){if(!currentStars||!reviewComment.value)return alert('Star + Comment');await db.collection('reviews').add({product_id:curProduct.id,name:reviewName.value||'Customer',stars:currentStars,comment:reviewComment.value});alert('Shukriya ⭐');loadReviews(curProduct.id);}
 async function loadReviews(id){let r=[];try{let s=await db.collection('reviews').where('product_id','==',id).get();s.forEach(d=>r.push(d.data()));}catch(e){}reviewList.innerHTML=r.map(x=>`<div style="border:1px solid #EEE;padding:8px;margin:6px 0;border-radius:8px"><b>${x.name}</b> ${'★'.repeat(x.stars)}<br>${x.comment}</div>`).join('')||'<small>Koi review nahi</small>';}
