@@ -168,13 +168,13 @@ let p=list[0];
 let div=Math.pow(10,p.prices.currency_minor_unit||0);
 let price=parseInt(p.prices.price)/div;
 let regular=parseInt(p.prices.regular_price||p.prices.price)/div;
-let disc=regular>price?Math.round((regular-price)/regular*100):5;
+let disc=regular>price?Math.round(((regular+350)-(price+350))/(regular+350)*100):5;
 aiData={name:p.name,image:p.images[0]?.src||'',description:(p.description||p.short_description||'').replace(/<[^>]+>/g,' ')};
-aiPrice.value=Math.round(price)+350;
+aiPrice.value=Math.round(regular)+350;
 aiDiscount.value=disc;
 aiDesc.value=aiData.description;
 aiPreview.src=aiData.image;aiPreview.style.display='block';
-aiResult.innerHTML='✅ Mil gaya: '+p.name+'<br>Photo aa gayi ✅ Description aa gayi ✅<br>Asal Price Rs '+Math.round(price)+' + 350 = Rs '+aiPrice.value+'<br>Percentage Off: '+disc+'%<br>Ab YouTube link daal kar AI SAVE dabao';
+aiResult.innerHTML='✅ Mil gaya: '+p.name+'<br>Photo aa gayi ✅ Description aa gayi ✅<br>Al Mehran Asal Rs '+Math.round(regular)+' + 350 = Rs '+aiPrice.value+'<br>Al Mehran Sale Rs '+Math.round(price)+' + 350 = Rs '+(Math.round(price)+350)+'<br>Percentage Off: '+disc+'%<br>Ab YouTube link daal kar AI SAVE dabao';
 }catch(e){aiResult.innerHTML='❌ Data nahi aaya: '+e.message;}
 }
 </script>
