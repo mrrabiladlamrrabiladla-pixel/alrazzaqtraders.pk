@@ -148,62 +148,34 @@ function editProduct(id){let p=products.find(x=>x.id==id);editingId=id;pName.val
 function cancelEdit(){editingId=null;addBtnMain.innerText='ADD PRODUCT';cancelBtn.style.display='none';}
 async function addProduct(){let data={name:pName.value.trim(),price:parseInt(pPrice.value),discount:parseInt(pDiscount.value)||0,category:pCat.value,active:pActive.value==='true',image:pImage.value.trim(),video:pVideo.value.trim(),description:pDesc.value.trim()};if(!data.name||!data.price)return msg.innerText='Name Price';let r=editingId?await supabaseClient.from('PRODUCT').update(data).eq('id',editingId):await supabaseClient.from('PRODUCT').insert([data]);msg.innerText=r.error?r.error.message:'Save ✅';cancelEdit();loadDB();}
 async function deleteProduct(id){if(confirm('Delete?')){await supabaseClient.from('PRODUCT').delete().eq('id',id);await loadDB();renderEditList('');}}
-async function aiFetch(url){
-let proxies=[
-u=>'https://api.codetabs.com/v1/proxy?quest='+encodeURIComponent(u),
-u=>'https://api.allorigins.win/raw?url='+encodeURIComponent(u),
-u=>'https://corsproxy.io/?url='+encodeURIComponent(u),
-u=>'https://api.cors.lol/?url='+encodeURIComponent(u),
-u=>'https://proxy.cors.sh/'+u,
-u=>u
-];
-for(let p of proxies){
-try{
-let r=await fetch(p(url));
-if(!r.ok)continue;
-let t=await r.text();
-let start=t.indexOf('{');
-if(start<0)continue;
-let j=JSON.parse(t.substring(start));
-if(j&&Array.isArray(j.products))return j;
-}catch(e){continue;}
-}
-throw new Error('Saare proxy block ho gaye');
-}
-function aiSet(p,price,compare){
-aiData={name:p.name,image:p.image,description:p.description};
-aiPrice.value=Math.round(price)+350;
-let disc=5;
-if(compare&&compare>price)disc=Math.round((compare-price)/compare*100);
-aiDiscount.value=disc;
-aiDesc.value=p.description;
-aiPreview.src=p.image;aiPreview.style.display='block';
-aiResult.innerHTML='✅ Mil gaya: '+p.name+'<br>Photo aa gayi ✅ Description aa gayi ✅<br>Asal Price Rs '+Math.round(price)+' + 350 = Rs '+aiPrice.value+'<br>Percentage Off: '+disc+'%<br>Ab YouTube link daal kar AI SAVE dabao';
-}
-async function aiFill(){
-let n=aiName.value.trim(),site=aiSite.value.trim().replace(/\/$/,'');
-if(!n)return alert('Product naam likho');
-aiResult.innerHTML='⏳ almehran.pk par dhoond raha hun, thora wait karo...';
-let stop=['1','2','pcs','pc','of','the','for','and','in','3in','2in'];
-let words=n.toLowerCase().replace(/[^a-z0-9 ]/g,' ').split(' ').filter(w=>w&&!stop.includes(w));
-try{
-let all=[];
-for(let page=1;page<=4;page++){
-let j=await aiFetch(site+'/products.json?limit=250&page='+page);
-if(!j.products||!j.products.length)break;
-all=all.concat(j.products);
-if(j.products.length<250)break;
-}
-if(!all.length){aiResult.innerHTML='❌ Website se 0 product aaye';return;}
-let scored=all.map(p=>{let title=p.title.toLowerCase();return{p,score:words.filter(w=>title.includes(w)).length};}).sort((a,b)=>b.score-a.score);
-if(scored[0].score===0){aiResult.innerHTML='❌ Website se '+all.length+' product aaye, lekin "'+words.join(' ')+'" wala nahi mila';return;}
-let p=scored[0].p;
-let v=p.variants[0];
-return aiSet({name:p.title,image:p.images[0]?.src||'',description:(p.body_html||'').replace(/<[^>]+>/g,' ')},parseFloat(v.price),parseFloat(v.compare_at_price||0));
-}catch(e){aiResult.innerHTML='❌ Website se data nahi aaya: '+e.message;}
-}
 function aiPhotoUpload(i){let r=new FileReader();r.onload=e=>{aiData.image=e.target.result;aiPreview.src=e.target.result;aiPreview.style.display='block';};r.readAsDataURL(i.files[0]);}
 async function aiSave(){if(!aiData.name||!aiPrice.value)return alert('Pehle AI SE BHARO dabao');let{error}=await supabaseClient.from('PRODUCT').insert([{name:aiData.name,price:parseInt(aiPrice.value),discount:parseInt(aiDiscount.value)||5,category:aiCat.value,active:true,image:aiData.image,video:aiVideoLink.value.trim(),description:aiDesc.value.trim()}]);alert(error?error.message:'Save ✅');loadDB();}
 let _l=73822;setInterval(()=>{_l--;if(_l<0)_l=73822;h.innerText=Math.floor(_l/3600);m.innerText=Math.floor(_l%3600/60);s.innerText=_l%60;},1000);
 show3D();loadDB();searchInput.oninput=searchProduct;
-</script></body></html>
+</script>
+<script>
+const AI_WORKER='https://odd-rain-b695.sajjidsajjid936.workers.dev/?url=';
+async function aiFill(){
+let n=aiName.value.trim(),site=aiSite.value.trim().replace(/\/$/,'');
+if(!n)return alert('Product naam likho');
+aiResult.innerHTML='⏳ almehran.pk par dhoond raha hun...';
+try{
+let url=site+'/wp-json/wc/store/v1/products?search='+encodeURIComponent(n)+'&per_page=10';
+let r=await fetch(AI_WORKER+encodeURIComponent(url));
+let list=JSON.parse(await r.text());
+if(!Array.isArray(list)||!list.length){aiResult.innerHTML='❌ Product nahi mila, naam check karo';return;}
+let p=list[0];
+let div=Math.pow(10,p.prices.currency_minor_unit||0);
+let price=parseInt(p.prices.price)/div;
+let regular=parseInt(p.prices.regular_price||p.prices.price)/div;
+let disc=regular>price?Math.round((regular-price)/regular*100):5;
+aiData={name:p.name,image:p.images[0]?.src||'',description:(p.description||p.short_description||'').replace(/<[^>]+>/g,' ')};
+aiPrice.value=Math.round(price)+350;
+aiDiscount.value=disc;
+aiDesc.value=aiData.description;
+aiPreview.src=aiData.image;aiPreview.style.display='block';
+aiResult.innerHTML='✅ Mil gaya: '+p.name+'<br>Photo aa gayi ✅ Description aa gayi ✅<br>Asal Price Rs '+Math.round(price)+' + 350 = Rs '+aiPrice.value+'<br>Percentage Off: '+disc+'%<br>Ab YouTube link daal kar AI SAVE dabao';
+}catch(e){aiResult.innerHTML='❌ Data nahi aaya: '+e.message;}
+}
+</script>
+</body></html>
