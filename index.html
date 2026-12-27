@@ -90,7 +90,7 @@ input,textarea,select{width:100%;padding:11px;margin:5px 0;border:1px solid #ddd
 <div id="sec-orders" class="adminSec"><div id="orderList"></div><button onclick="renderOrders()">Refresh</button></div>
 <div id="sec-add" class="adminSec show"><input id="pName" placeholder="Name"><input id="pPrice" type="number" placeholder="Price"><input id="pDiscount" type="number" placeholder="% Off"><select id="pCat"><option>PHARMACY</option><option>MINI MART</option><option>GADGETS</option><option>KITCHEN</option></select><select id="pActive"><option value="true">✅ Active</option><option value="false">❌ Non-Active</option></select><input id="pImage" placeholder="Image Link"><input id="pVideo" placeholder="Video Link"><textarea id="pDesc" placeholder="Description"></textarea><button onclick="addProduct()" id="addBtnMain">ADD PRODUCT</button><button onclick="cancelEdit()" id="cancelBtn" style="display:none">Cancel Edit</button><p id="msg" style="text-align:center"></p></div>
 <div id="sec-edit" class="adminSec"><input placeholder="Search..." onkeyup="renderEditList(this.value)"><div id="editList"></div></div>
-<div id="sec-ai" class="adminSec"><input id="aiSite" value="https://almehran.pk" placeholder="Website Link"><input id="aiName" placeholder="Product Naam likho - maslan Shoe Rack"><button onclick="aiFill()">🤖 AI SE BHARO</button><input id="aiPrice" type="number" placeholder="Price (+350 ho kar ayegi)"><select id="aiCat"><option>PHARMACY</option><option>MINI MART</option><option selected>GADGETS</option><option>KITCHEN</option></select><input id="aiVideoLink" placeholder="YouTube Video Link"><textarea id="aiDesc" placeholder="Description"></textarea><input type="file" accept="image/*" onchange="aiPhotoUpload(this)"><img id="aiPreview" style="width:100%;height:160px;object-fit:contain;display:none"><div id="aiResult"></div><button onclick="aiSave()">AI SAVE</button></div>
+<div id="sec-ai" class="adminSec"><input id="aiSite" value="https://almehran.pk" placeholder="Website Link"><input id="aiName" placeholder="Product Naam likho - maslan Food Chopper"><button onclick="aiFill()">🤖 AI SE BHARO</button><input id="aiPrice" type="number" placeholder="Price (+350 ho kar ayegi)"><select id="aiCat"><option>PHARMACY</option><option>MINI MART</option><option selected>GADGETS</option><option>KITCHEN</option></select><input id="aiVideoLink" placeholder="YouTube Video Link"><textarea id="aiDesc" placeholder="Description"></textarea><input type="file" accept="image/*" onchange="aiPhotoUpload(this)"><img id="aiPreview" style="width:100%;height:160px;object-fit:contain;display:none"><div id="aiResult"></div><button onclick="aiSave()">AI SAVE</button></div>
 <button onclick="location.reload()">Logout</button></div></div>
 <script>
 const supabaseClient=supabase.createClient('https://mvqeqblkdhyizeopxiel.supabase.co','sb_publishable_SV7vd2s-Hh54H346otPe_g_6oMjx7SB');
@@ -148,12 +148,42 @@ function editProduct(id){let p=products.find(x=>x.id==id);editingId=id;pName.val
 function cancelEdit(){editingId=null;addBtnMain.innerText='ADD PRODUCT';cancelBtn.style.display='none';}
 async function addProduct(){let data={name:pName.value.trim(),price:parseInt(pPrice.value),discount:parseInt(pDiscount.value)||0,category:pCat.value,active:pActive.value==='true',image:pImage.value.trim(),video:pVideo.value.trim(),description:pDesc.value.trim()};if(!data.name||!data.price)return msg.innerText='Name Price';let r=editingId?await supabaseClient.from('PRODUCT').update(data).eq('id',editingId):await supabaseClient.from('PRODUCT').insert([data]);msg.innerText=r.error?r.error.message:'Save ✅';cancelEdit();loadDB();}
 async function deleteProduct(id){if(confirm('Delete?')){await supabaseClient.from('PRODUCT').delete().eq('id',id);await loadDB();renderEditList('');}}
-async function aiFetch(url){let proxies=[u=>u,u=>'https://api.allorigins.win/raw?url='+encodeURIComponent(u),u=>'https://corsproxy.io/?url='+encodeURIComponent(u)];for(let p of proxies){try{let r=await fetch(p(url));if(r.ok)return await r.text();}catch(e){}}throw new Error('Website ne block kar diya');}
+async function aiFetch(url){
+let proxies=[
+u=>'https://r.jina.ai/'+u,
+u=>'https://api.codetabs.com/v1/proxy?quest='+encodeURIComponent(u),
+u=>'https://api.allorigins.win/raw?url='+encodeURIComponent(u),
+u=>'https://corsproxy.io/?url='+encodeURIComponent(u),
+u=>'https://api.cors.lol/?url='+encodeURIComponent(u),
+u=>'https://proxy.cors.sh/'+u,
+u=>u
+];
+for(let p of proxies){try{let r=await fetch(p(url));if(r.ok){let t=await r.text();if(t&&t.length>20&&t.includes('products'))return t;}}catch(e){}}
+throw new Error('Saare proxy block ho gaye');
+}
 function aiSet(p,price){aiData={name:p.name,image:p.image,description:p.description};aiPrice.value=Math.round(price)+350;aiDesc.value=p.description;aiPreview.src=p.image;aiPreview.style.display='block';aiResult.innerHTML='✅ Mil gaya: '+p.name+'<br>Asal Price Rs '+Math.round(price)+' + 350 = Rs '+aiPrice.value+'<br>Ab YouTube link daal kar AI SAVE dabao';}
-async function aiFill(){let n=aiName.value.trim(),site=aiSite.value.trim().replace(/\/$/,'');if(!n)return alert('Product naam likho');aiResult.innerHTML='⏳ almehran.pk par dhoond raha hun...';
-try{let t=await aiFetch(site+'/products.json?limit=250');let j=JSON.parse(t);let words=n.toLowerCase().split(' ');let p=(j.products||[]).find(x=>words.every(w=>x.title.toLowerCase().includes(w)))||(j.products||[]).find(x=>x.title.toLowerCase().includes(words[0]));if(p)return aiSet({name:p.title,image:p.images[0]?.src||'',description:(p.body_html||'').replace(/<[^>]+>/g,' ')},parseFloat(p.variants[0].price));}catch(e){}
-try{let t=await aiFetch(site+'/wp-json/wc/store/v1/products?search='+encodeURIComponent(n));let j=JSON.parse(t);if(j[0])return aiSet({name:j[0].name,image:j[0].images[0]?.src||'',description:(j[0].description||'').replace(/<[^>]+>/g,' ')},parseInt(j[0].prices.price)/100);}catch(e){}
-aiResult.innerHTML='❌ Product nahi mila. Naam chota likho, maslan sirf Shoe ya Trimmer';}
+async function aiFill(){
+let n=aiName.value.trim(),site=aiSite.value.trim().replace(/\/$/,'');
+if(!n)return alert('Product naam likho');
+aiResult.innerHTML='⏳ almehran.pk par dhoond raha hun, thora wait karo...';
+let stop=['1','2','pcs','pc','of','the','for','and','in','3in','2in'];
+let words=n.toLowerCase().replace(/[^a-z0-9 ]/g,' ').split(' ').filter(w=>w&&!stop.includes(w));
+try{
+let all=[];
+for(let page=1;page<=4;page++){
+let t=await aiFetch(site+'/products.json?limit=250&page='+page);
+let j=JSON.parse(t.substring(t.indexOf('{')));
+if(!j.products||!j.products.length)break;
+all=all.concat(j.products);
+if(j.products.length<250)break;
+}
+if(!all.length){aiResult.innerHTML='❌ Website se 0 product aaye';return;}
+let scored=all.map(p=>{let title=p.title.toLowerCase();return{p,score:words.filter(w=>title.includes(w)).length};}).sort((a,b)=>b.score-a.score);
+if(scored[0].score===0){aiResult.innerHTML='❌ Website se '+all.length+' product aaye, lekin "'+words.join(' ')+'" wala nahi mila';return;}
+let p=scored[0].p;
+return aiSet({name:p.title,image:p.images[0]?.src||'',description:(p.body_html||'').replace(/<[^>]+>/g,' ')},parseFloat(p.variants[0].price));
+}catch(e){aiResult.innerHTML='❌ Website se data nahi aaya: '+e.message;}
+}
 function aiPhotoUpload(i){let r=new FileReader();r.onload=e=>{aiData.image=e.target.result;aiPreview.src=e.target.result;aiPreview.style.display='block';};r.readAsDataURL(i.files[0]);}
 async function aiSave(){if(!aiData.name||!aiPrice.value)return alert('Pehle AI SE BHARO dabao');let{error}=await supabaseClient.from('PRODUCT').insert([{name:aiData.name,price:parseInt(aiPrice.value),discount:5,category:aiCat.value,active:true,image:aiData.image,video:aiVideoLink.value.trim(),description:aiDesc.value.trim()}]);alert(error?error.message:'Save ✅');loadDB();}
 let _l=73822;setInterval(()=>{_l--;if(_l<0)_l=73822;h.innerText=Math.floor(_l/3600);m.innerText=Math.floor(_l%3600/60);s.innerText=_l%60;},1000);
